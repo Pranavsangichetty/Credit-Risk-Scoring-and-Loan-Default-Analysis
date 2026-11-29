@@ -141,17 +141,37 @@ The following explainability and fairness output files were generated and submit
 
 ### Fairness Analysis
 
+#### Full-Dataset Descriptive Diagnostics
+
 - `outputs/fairness/sex_fairness_results.csv`
 - `outputs/fairness/age_fairness_results.csv`
+
+These results were generated previously using the full dataset and are treated as descriptive subgroup diagnostics.
+
+#### Independent Holdout Fairness Analysis
+
+- `outputs/fairness_holdout/sex_fairness_holdout_results.csv`
+- `outputs/fairness_holdout/age_fairness_holdout_results.csv`
+
+The independent holdout fairness analysis evaluated model performance across Sex and Age subgroups using 200 holdout samples.
+
+For Sex, the holdout set contained 61 female and 139 male samples. The female subgroup had a predicted bad-risk rate of 54.10%, while the male subgroup had a predicted bad-risk rate of 35.25%.
+
+For Age, the holdout set contained 79 Young (<30), 73 Middle (30-44), and 48 Older (45+) samples. The predicted bad-risk rates were 54.43%, 31.51%, and 33.33%, respectively.
+
+These subgroup differences are descriptive observations and should not be interpreted as definitive evidence of fairness or unfairness. Additional fairness criteria and statistical analysis may be required for a complete fairness assessment.
 
 ### Source Scripts
 
 - `src/shap_analysis.py`
 - `src/shap_logistic_regression.py`
-- `src/fairness_analysis.py`
+- `src/fairness_holdout_analysis.py`
 
-The SHAP and fairness analyses are supported by their corresponding source scripts and generated output files in the project repository.
+The Random Forest and Logistic Regression SHAP analyses are reproducible using the corresponding source scripts and saved model artifacts.
 
+The independent holdout fairness analysis is reproducible using `src/fairness_holdout_analysis.py` together with the original dataset and holdout prediction file.
+
+The older fairness output files under `outputs/fairness/` are retained as full-dataset descriptive subgroup diagnostics.
 ## 10. Conclusion
 
 SHAP analysis provided model-level explanations of the most influential features in the Random Forest and Logistic Regression credit-risk models. The results identified checking-account status, loan duration, saving-account categories, credit amount, age, housing, and loan purpose among the important contributors to model predictions.

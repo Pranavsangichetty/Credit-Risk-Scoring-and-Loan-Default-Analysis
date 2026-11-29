@@ -1,0 +1,27 @@
+{
+  "model": "RandomForestClassifier",
+  "dataset_rows": 1000,
+  "training_rows": 600,
+  "validation_rows": 200,
+  "reserved_test_rows": 200,
+  "positive_class": "bad",
+  "positive_class_mapping": 1,
+  "cv_strategy": "5-fold StratifiedKFold",
+  "cv_random_state": 42,
+  "search": "RandomizedSearchCV",
+  "iterations": 30,
+  "scoring": "average_precision",
+  "best_cv_average_precision": 0.6140101236994442,
+  "best_parameters": {
+    "model__n_estimators": 600,
+    "model__min_samples_split": 15,
+    "model__min_samples_leaf": 2,
+    "model__max_features": "sqrt",
+    "model__max_depth": 10,
+    "model__class_weight": "balanced"
+  },
+  "best_index": 6,
+  "mean_train_score": 0.8750460515296521,
+  "mean_validation_score": 0.6140101236994442,
+  "caveat": "Exploratory tuning for the historical good/bad label. The validation and reserved test partitions were not used during tuning."
+}

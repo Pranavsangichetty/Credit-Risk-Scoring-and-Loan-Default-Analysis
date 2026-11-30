@@ -104,3 +104,29 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 | 2026-11-28 | PR #32 / PR #37 — Nivesh243 | Original branch was substantially diverged; accepted final script, dependencies, Day 10/11 docs, generated metrics and holdout diagnostics were curated onto a clean main-based branch. Canonical README and original baseline holdout predictions preserved. | PR #37 merged; original PR #32 closed as superseded |
 
 **Release gate:** Nivesh's leakage-aware final evaluation pipeline and generated holdout evidence are integrated. Semantic feature review, reproducible SHAP, comprehensive independent fairness review and dashboard consistency sign-off remain outstanding.
+
+
+## Day 15 review — 30 November 2026
+
+- [x] Pranav: audit live branches and PRs; fast-forward `Pranavsangichetty` to the latest `main` head without force.
+- [x] Pranav: verify PR #39, #40 and #41 are merged and document the Day 13 600/200/200 tuning split and its reserved validation/test partitions.
+- [x] Pranav: review PR #42 and request changes for missing model artifacts, legacy holdout source, holdout-based model-selection provenance and validation gaps.
+- [ ] Lav: provide Day 14 validation-set evaluation while keeping the final test partition untouched; confirm data/feature handoff.
+- [ ] Divya: complete fold-isolated WoE/IV and feature-selection validation; review additional notebooks before integration.
+- [ ] Nivesh: complete semantic/post-outcome feature review and reconcile the separate 800/200 evaluation protocol with Day 13 tuning without mixing metrics.
+- [ ] Sirisha: address PR #42 review; provide reproducible SHAP and corrected holdout subgroup diagnostics based on the canonical final-evaluation predictions.
+- [ ] Raj: provide final dashboard consistency sign-off against approved model outputs.
+- [x] Pranav: prepare Day 15 tracker, README progress update, worklog and integration checklist on the team-lead branch.
+- [ ] Pranav: merge the focused Day 15 documentation PR and verify final branch synchronization.
+
+### Day 15 review record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-11-29 | PR #39 | Day 11 baseline validation review and selected feature-engineering/WoE outputs added | Merged; retain documented scope |
+| 2026-11-29 | PR #40 | Day 12 explainability/fairness status added | Merged; outstanding evidence remains open |
+| 2026-11-29 | PR #41 | Day 13 Random Forest tuning integrated; 600 training / 200 validation / 200 reserved test split | Merged; Day 14 validation and final test remain separate |
+| 2026-11-29 | PR #42 | SHAP scripts require model artifacts absent from main; fairness script uses legacy holdout output with holdout-based model-selection metadata | Changes requested; not merged |
+| 2026-11-30 | Team-lead Day 15 update | Branch audit, PR #42 review, tracker/README/worklog/checklist updates | Prepared for focused documentation PR |
+
+**Release gate:** Do not mark the project complete until Day 14 validation, fold-isolated feature engineering, semantic leakage review, reproducible explainability, independent fairness review, dashboard consistency and final test evaluation are evidenced. The target remains a historical good/bad label and this is an educational project only.

@@ -48,6 +48,9 @@ Read the [Project Integration Checklist](docs/PROJECT_INTEGRATION_CHECKLIST.md) 
 - Day 6 project-lead coordination and integration status are recorded through PR #11.
 - Day 8 selected ML execution outputs, metrics, threshold/subgroup summaries and report builder are integrated through PR #22.
 - Lav's data-quality validation report is integrated through PR #25.
+- Day 11 baseline validation and selected feature-engineering/WoE outputs are integrated through PR #39.
+- Day 12 explainability/fairness status is recorded through PR #40.
+- Day 13 Random Forest hyperparameter tuning and its reproducible search artifacts are integrated through PR #41; the validation and reserved test partitions remain separate follow-up steps.
 - Day 9 WoE/IV tables and feature-importance notebook updates are integrated through PR #26.
 - Training and validation code is available under `src/`; dependencies are in `requirements.txt`.
 
@@ -60,6 +63,7 @@ Read the [Project Integration Checklist](docs/PROJECT_INTEGRATION_CHECKLIST.md) 
 - [Day 9 Project Lead Tracker](reports/day9_project_lead_tracker.md)
 - [Day 10–11 Final Integration Tracker](reports/day10_day11_final_integration_tracker.md)
 - [Day 12–13 Project Lead Tracker](reports/day12_day13_project_lead_tracker.md)
+- [Day 15 Project Lead Review and Integration Tracker](reports/day15_project_lead_tracker.md)
 - [Nivesh's Days 6–11 Final ML Evaluation](reports/nivesh/Nivesh_Days6-11_Final_Model_Evaluation.md)
 - [Nivesh Day 10 Reproducibility Review](reports/nivesh/day10_reproducibility_repeat_validation.md)
 - [Nivesh Day 11 Final Evaluation Sign-off](reports/nivesh/day11_final_model_evaluation.md)
@@ -122,3 +126,19 @@ This repository is for educational analysis. It must not be used as the basis fo
 - Random Forest was selected by development CV PR-AUC (0.5665 versus 0.5551 for Logistic Regression); its fixed holdout ROC-AUC is 0.7855 and PR-AUC is 0.6475. See the linked final evaluation report and JSON/CSV evidence.
 - The previous canonical outputs/holdout_predictions.csv remains unchanged; final evaluation predictions are stored separately. Semantic/post-outcome feature review, reproducible SHAP, independent fairness review and dashboard sign-off remain pending.
 - See [Day 12–13 Project Lead Tracker](reports/day12_day13_project_lead_tracker.md).
+
+
+## Day 13 update — 29 November 2026
+
+- PR #39 added the Day 11 baseline validation review and selected feature-engineering/WoE outputs.
+- PR #40 added the Day 12 explainability and fairness status record.
+- PR #41 integrated Random Forest hyperparameter tuning using 600 training rows, 200 validation rows and 200 reserved final-test rows. The best 5-fold CV average precision was 0.6140; the 0.2610 training-to-CV gap indicates possible overfitting.
+- The validation partition was reserved for Day 14 and the final-test partition remains untouched. These results use a different split protocol from Nivesh's 800/200 final evaluation and must be reported separately.
+
+## Day 15 update — 30 November 2026
+
+- Fast-forwarded `Pranavsangichetty` to the latest `main` baseline at `2706336ed27733faf31ee184952041dc95d5b7ac`; the branch had no unique commits ahead.
+- Reviewed open PR #42. Changes were requested because the SHAP scripts require model artifacts absent from `main`, while the fairness script uses the legacy holdout file rather than the canonical leakage-aware final holdout predictions.
+- Added the Day 15 tracker with owner-wise pending evidence and release guardrails. The documentation update is being proposed through a focused PR.
+- Remaining sign-offs include fold-isolated WoE/IV and semantic feature review, reproducible SHAP, valid holdout fairness diagnostics, Day 14 validation, dashboard consistency and final test protocol reconciliation.
+- The project remains educational and is not a validated future-default prediction system or a real lending decision tool.

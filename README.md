@@ -64,6 +64,7 @@ Read the [Project Integration Checklist](docs/PROJECT_INTEGRATION_CHECKLIST.md) 
 - [Day 10–11 Final Integration Tracker](reports/day10_day11_final_integration_tracker.md)
 - [Day 12–13 Project Lead Tracker](reports/day12_day13_project_lead_tracker.md)
 - [Day 15 Project Lead Review and Integration Tracker](reports/day15_project_lead_tracker.md)
+- [Day 16 Project Lead Review and Integration Tracker](reports/day16_project_lead_tracker.md)
 - [Nivesh's Days 6–11 Final ML Evaluation](reports/nivesh/Nivesh_Days6-11_Final_Model_Evaluation.md)
 - [Nivesh Day 10 Reproducibility Review](reports/nivesh/day10_reproducibility_repeat_validation.md)
 - [Nivesh Day 11 Final Evaluation Sign-off](reports/nivesh/day11_final_model_evaluation.md)
@@ -142,3 +143,12 @@ This repository is for educational analysis. It must not be used as the basis fo
 - Added the Day 15 tracker with owner-wise pending evidence and release guardrails. The documentation update is being proposed through a focused PR.
 - Remaining sign-offs include fold-isolated WoE/IV and semantic feature review, reproducible SHAP, valid holdout fairness diagnostics, Day 14 validation, dashboard consistency and final test protocol reconciliation.
 - The project remains educational and is not a validated future-default prediction system or a real lending decision tool.
+
+
+## Day 16 update — 1 December 2026
+
+- Fast-forwarded `Pranavsangichetty` to the current `main` baseline after PR #42 was merged.
+- PR #42 is part of main history, but a post-merge audit found that the SHAP scripts still depend on untracked model artifacts and the fairness script still reads the legacy holdout predictions file. The added subgroup tables are not yet verified as outputs from the canonical leakage-aware holdout workflow.
+- The Day 16 tracker records the exact outstanding owner-wise evidence and release guardrails. Merge status is not treated as proof of reproducibility or technical sign-off.
+- Fold-isolated WoE/IV, semantic feature review, protocol reconciliation, reproducible SHAP, corrected holdout fairness diagnostics and dashboard consistency sign-off remain open.
+- See [Day 16 Project Lead Review and Integration Tracker](reports/day16_project_lead_tracker.md).

@@ -176,6 +176,10 @@ The older fairness output files under `outputs/fairness/` are retained as full-d
 
 SHAP analysis provided model-level explanations of the most influential features in the Random Forest and Logistic Regression credit-risk models. The results identified checking-account status, loan duration, saving-account categories, credit amount, age, housing, and loan purpose among the important contributors to model predictions.
 
-Fairness analysis compared model behavior across Sex and Age subgroups. The results showed differences in prediction rates and performance metrics across the groups.
+The Random Forest and Logistic Regression SHAP analyses are reproducible using the documented source scripts and saved model artifacts. The current environment produced an `InconsistentVersionWarning` because the model artifacts were originally saved with scikit-learn 1.8.0 and loaded with scikit-learn 1.9.1. Future reproducible runs should use a consistent scikit-learn version.
 
-Overall, the completed analysis provides an explainability and subgroup-performance assessment that can support further model review and documentation. The subgroup results should be interpreted as descriptive diagnostics rather than definitive evidence of model fairness or unfairness.
+Fairness analysis was performed using both full-dataset descriptive subgroup diagnostics and an independent 200-row holdout set. The holdout analysis evaluated Sex and Age subgroups and identified differences in prediction rates and performance metrics across groups.
+
+The holdout subgroup results should be interpreted as descriptive observations rather than definitive evidence of fairness or unfairness. A complete fairness assessment would require predefined fairness criteria, statistical uncertainty analysis, and additional validation where appropriate.
+
+Overall, the completed explainability and fairness review provides documented model explanations, reproducible SHAP analysis, independent-holdout subgroup diagnostics, and clearly stated limitations for further model review.

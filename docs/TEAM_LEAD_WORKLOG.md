@@ -135,3 +135,16 @@ The personal branch contains team-lead coordination and review documentation. Ma
 - Submitted a `REQUEST_CHANGES` review on PR #42 requiring reproducible model loading/training, use of the canonical final holdout predictions, row-index validation, dependency compatibility and corrected report provenance. PR #42 remains open and unmerged.
 - Prepared the Day 15 tracker and updated README, integration checklist and this worklog on the team-lead branch for a focused documentation PR.
 - Day 14 validation evidence, fold-isolated WoE/IV, semantic feature review, reproducible SHAP, comprehensive fairness review and dashboard sign-off remain pending. No final project-completion claim is made.
+
+
+## Day 16 — 1 December 2026
+
+- Audited live branch heads after Day 15. Main was at `eb9c1b0b0d1273e3d6fd152df2e79fb1d706d37b`; `Pranavsangichetty` was at `0c6526b7e1607a85c08b25cb5d817f87be9b662d`, with no unique commits ahead and four commits behind.
+- Fast-forwarded the team-lead branch to the main head without force.
+- Verified PR #42 merged on 30 November. Inspected the merged scripts and outputs rather than assuming the previous review findings had been resolved.
+- Found that `src/shap_analysis.py` and `src/shap_logistic_regression.py` still load model artifacts absent from main. The scripts do not reconstruct those models from tracked code.
+- Found that `src/fairness_holdout_analysis.py` still reads the legacy `outputs/holdout_predictions.csv`, not the canonical `outputs/final_holdout_predictions.csv`. Therefore the new subgroup tables are not accepted as reproducible canonical holdout evidence.
+- Updated the Day 16 tracker, README and integration checklist to distinguish merged PR status from reproducibility and technical acceptance.
+- Kept fold-isolated WoE/IV, semantic/post-outcome feature review, evaluation-protocol reconciliation, reproducible SHAP, corrected holdout fairness diagnostics, Day 14 validation and dashboard consistency as open release gates.
+- No model metrics, contributor completion claims or fairness certification were invented.
+- Prepared a focused Day 16 documentation PR for review and integration.

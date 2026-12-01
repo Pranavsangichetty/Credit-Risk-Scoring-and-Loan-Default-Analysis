@@ -130,3 +130,25 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 | 2026-11-30 | Team-lead Day 15 update | Branch audit, PR #42 review, tracker/README/worklog/checklist updates | Prepared for focused documentation PR |
 
 **Release gate:** Do not mark the project complete until Day 14 validation, fold-isolated feature engineering, semantic leakage review, reproducible explainability, independent fairness review, dashboard consistency and final test evaluation are evidenced. The target remains a historical good/bad label and this is an educational project only.
+
+
+## Day 16 review — 1 December 2026
+
+- [x] Pranav: audit the live branch heads and fast-forward `Pranavsangichetty` to the current `main` head without force.
+- [x] Pranav: verify PR #42 is merged and inspect the actual merged SHAP/fairness scripts and outputs.
+- [x] Pranav: record that PR #42's merge does not establish reproducibility: SHAP scripts still require absent `outputs/random_forest.joblib` / `outputs/logistic_regression.joblib`; fairness script still reads legacy `outputs/holdout_predictions.csv`.
+- [ ] Lav: provide reproducible Day 14 validation evidence and final data/feature handoff checks.
+- [ ] Divya: provide fold-isolated WoE/IV and feature-selection validation.
+- [ ] Nivesh: complete source-feature semantic/post-outcome review and document the distinct 800/200 and 600/200/200 evaluation protocols.
+- [ ] Sirisha: provide a reproducible SHAP workflow and corrected subgroup analysis from `outputs/final_holdout_predictions.csv`, with row-index and model/threshold provenance checks.
+- [ ] Raj: provide dashboard consistency sign-off against the approved canonical output files.
+- [ ] Pranav: review and merge the focused Day 16 documentation PR; verify final branch synchronization.
+
+### Day 16 integration record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-12-01 | PR #42 post-merge audit | PR #42 merged on 30 November, but SHAP scripts still require absent model artifacts and fairness script still reads the legacy holdout file. | Retain merge history; corrective reproducibility/provenance work remains required |
+| 2026-12-01 | Team-lead Day 16 update | Branch fast-forward, Day 16 tracker, README status and release gates | Prepared on `Pranavsangichetty` for focused review |
+
+**Release gate:** PR merge status alone is not technical sign-off. Do not mark explainability or fairness complete until the scripts execute from a clean checkout and use the approved canonical evaluation outputs. Keep fold-isolated feature engineering, semantic leakage review, Day 14 validation, final-test protocol and dashboard sign-off open until evidenced.

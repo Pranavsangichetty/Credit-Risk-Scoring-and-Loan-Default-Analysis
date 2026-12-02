@@ -152,3 +152,27 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 | 2026-12-01 | Team-lead Day 16 update | Branch fast-forward, Day 16 tracker, README status and release gates | Prepared on `Pranavsangichetty` for focused review |
 
 **Release gate:** PR merge status alone is not technical sign-off. Do not mark explainability or fairness complete until the scripts execute from a clean checkout and use the approved canonical evaluation outputs. Keep fold-isolated feature engineering, semantic leakage review, Day 14 validation, final-test protocol and dashboard sign-off open until evidenced.
+
+
+## Day 17–18 review — 2–3 December 2026
+
+- [x] Pranav: audit the live branch heads and fast-forward `Pranavsangichetty` to the current `main` baseline without force.
+- [x] Pranav: inspect PR #47's full changed-file list and verify the merged explainability source files.
+- [x] Pranav: confirm that the SHAP scripts still depend on model artifacts absent from the tracked repository.
+- [x] Pranav: confirm that the fairness script still reads the legacy holdout CSV and expects columns that differ from the canonical final-holdout CSV.
+- [x] Pranav: record the distinction between PR merge status and technical reproducibility.
+- [ ] Lav: provide Day 14 validation and final data/feature handoff evidence.
+- [ ] Divya: provide fold-isolated WoE/IV and feature-selection validation.
+- [ ] Nivesh: complete semantic/post-outcome feature review and document the separate 800/200 and 600/200/200 protocols.
+- [ ] Sirisha: repair and execute reproducible SHAP workflows and canonical final-holdout fairness diagnostics with row-index/provenance checks.
+- [ ] Raj: provide dashboard consistency sign-off against approved canonical outputs.
+- [ ] Pranav: review evidence and PRs before any integration decision.
+
+### Day 17–18 integration record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-12-02 | PR #47 post-merge audit | PR #47 updates two SHAP images and the Day 4 report but does not change the source scripts or add the missing model artifacts. The fairness script remains tied to the legacy holdout schema. | Keep PR #47 in history; technical reproducibility and fairness evidence remain pending |
+| 2026-12-02 | Team-lead Day 17–18 update | Branch synchronization, tracker, README, checklist and worklog updates | Prepared on `Pranavsangichetty` for focused review |
+
+**Release gate:** Do not mark SHAP or fairness complete until clean-checkout execution uses tracked model-building inputs and the canonical final-holdout predictions with verified row alignment and provenance.

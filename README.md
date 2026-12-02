@@ -152,3 +152,13 @@ This repository is for educational analysis. It must not be used as the basis fo
 - The Day 16 tracker records the exact outstanding owner-wise evidence and release guardrails. Merge status is not treated as proof of reproducibility or technical sign-off.
 - Fold-isolated WoE/IV, semantic feature review, protocol reconciliation, reproducible SHAP, corrected holdout fairness diagnostics and dashboard consistency sign-off remain open.
 - See [Day 16 Project Lead Review and Integration Tracker](reports/day16_project_lead_tracker.md).
+
+
+## Day 17–18 update — 2–3 December 2026
+
+- Fast-forwarded the team-lead branch to the latest `main` baseline after PR #47 was merged.
+- Audited PR #47's changed files and the merged SHAP/fairness scripts. The PR updates SHAP images and report wording but does not repair the missing model-artifact dependencies or the fairness script's legacy input schema.
+- The fairness script still reads `outputs/holdout_predictions.csv` and expects column names that do not match `outputs/final_holdout_predictions.csv`. Its outputs are not accepted as verified canonical holdout fairness evidence.
+- Added the Day 17–18 project-lead tracker with the exact findings, owner-wise evidence gates and acceptance checks.
+- Fold-isolated WoE/IV, semantic feature review, protocol reconciliation, reproducible SHAP, corrected holdout fairness, Day 14 validation and dashboard sign-off remain open.
+- See [Day 17–18 Project Lead Review and Integration Tracker](reports/day17_day18_project_lead_tracker.md).

@@ -109,19 +109,27 @@ The Young subgroup has the highest actual and predicted bad-risk rates. The mode
 
 ## 7. Fairness Summary
 
-The full-dataset descriptive subgroup analysis shows differences in prediction rates and performance metrics across Sex and Age groups. It is not an independent-holdout fairness evaluation.
+The full-dataset subgroup analysis provides descriptive diagnostics showing differences in prediction rates and performance metrics across Sex and Age groups.
 
-These differences should be treated as areas for further investigation rather than direct evidence that the model is unfair. Additional evaluation using an independent holdout dataset and formal fairness metrics would provide a stronger fairness assessment.
+An independent 200-row holdout fairness analysis was also completed to provide a separate validation view. The holdout analysis evaluated Sex and Age subgroups and identified differences in predicted bad-risk rates and performance metrics across groups.
+
+For Sex, the holdout results showed a higher predicted bad-risk rate for the female subgroup than for the male subgroup. For Age, the predicted bad-risk rate was highest for the Young subgroup, followed by the Older and Middle subgroups.
+
+These differences are descriptive observations and should not be interpreted as definitive evidence of fairness or unfairness. A complete fairness assessment would require predefined fairness criteria, statistical uncertainty analysis, and additional validation where appropriate.
 
 ## 8. Limitations
 
-The subgroup analysis in this step was performed on the complete dataset of 1,000 records. Therefore, these results are descriptive and should not be treated as unbiased holdout-set performance estimates.
+The full-dataset subgroup analysis was performed on the complete dataset of 1,000 records. Therefore, those results are descriptive and should not be treated as unbiased holdout-set performance estimates.
+
+An independent 200-row holdout fairness analysis was performed separately using the holdout prediction results. Although this provides a separate validation view, the subgroup sample sizes are limited, so the observed differences should be interpreted cautiously.
 
 The SHAP results explain model behavior and feature contributions but do not establish causal relationships between the features and loan default.
 
 The model artifacts were loaded using scikit-learn 1.9.1 while they were originally saved using scikit-learn 1.8.0, which generated an `InconsistentVersionWarning`. The analysis completed successfully despite this warning. For reproducible future runs, the project should use a consistent scikit-learn version.
 
 The SHAP analysis also used SHAP's background-data sampling for the Logistic Regression explanation. This affects the SHAP computation but does not indicate a failure of the analysis.
+
+The fairness analysis is descriptive and does not establish whether the model satisfies any specific legal, policy, or statistical fairness criterion. A more complete assessment would require predefined fairness metrics, uncertainty analysis, and potentially additional validation data.
 
 ## 9. Output Files
 

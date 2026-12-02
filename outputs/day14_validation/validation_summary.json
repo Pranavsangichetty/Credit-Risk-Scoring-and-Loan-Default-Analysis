@@ -1,0 +1,42 @@
+{
+  "model": "Tuned Random Forest",
+  "validation_rows": 200,
+  "training_rows": 600,
+  "reserved_test_rows": 200,
+  "positive_class": "bad",
+  "positive_class_mapping": 1,
+  "threshold_candidates": [
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7
+  ],
+  "threshold_selection_criterion": "highest validation balanced accuracy",
+  "selected_threshold": 0.55,
+  "selected_validation_metrics": {
+    "threshold": 0.55,
+    "accuracy": 0.705,
+    "balanced_accuracy": 0.675,
+    "bad_precision": 0.5070422535211268,
+    "bad_recall": 0.6,
+    "bad_f1": 0.549618320610687,
+    "roc_auc": 0.7233333333333334,
+    "average_precision": 0.5179730236327388,
+    "true_negative": 105.0,
+    "false_positive": 35.0,
+    "false_negative": 24.0,
+    "true_positive": 36.0
+  },
+  "false_positive_count": 35,
+  "false_negative_count": 24,
+  "validation_roc_auc": 0.7233333333333334,
+  "validation_average_precision": 0.5179730236327388,
+  "test_partition_used": false,
+  "caveat": "Threshold and metrics are exploratory validation results for the historical good/bad label. The final test partition remains untouched. The validation threshold is not an independently validated lending decision threshold."
+}

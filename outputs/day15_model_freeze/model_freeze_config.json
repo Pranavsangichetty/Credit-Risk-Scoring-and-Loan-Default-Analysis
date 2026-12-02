@@ -1,0 +1,74 @@
+{
+  "model_name": "Tuned Random Forest",
+  "model_type": "RandomForestClassifier",
+  "model_path": "outputs/day13_tuning/tuned_random_forest.joblib",
+  "status": "frozen_exploratory_candidate",
+  "classification_threshold": 0.55,
+  "positive_class": "bad",
+  "positive_class_mapping": 1,
+  "negative_class": "good",
+  "negative_class_mapping": 0,
+  "dataset_rows": 1000,
+  "split": {
+    "training_rows": 600,
+    "validation_rows": 200,
+    "reserved_test_rows": 200,
+    "random_state": 42
+  },
+  "tuning": {
+    "method": "RandomizedSearchCV",
+    "iterations": 30,
+    "cv_strategy": "5-fold StratifiedKFold",
+    "scoring": "average_precision",
+    "best_cv_average_precision": 0.6140101236994442,
+    "mean_train_score": 0.8750460515296521,
+    "best_parameters": {
+      "n_estimators": 600,
+      "min_samples_split": 15,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_depth": 10,
+      "class_weight": "balanced"
+    }
+  },
+  "validation_metrics": {
+    "accuracy": 0.705,
+    "balanced_accuracy": 0.675,
+    "bad_precision": 0.5070422535211268,
+    "bad_recall": 0.6,
+    "bad_f1": 0.549618320610687,
+    "roc_auc": 0.7233333333333334,
+    "average_precision": 0.5179730236327388
+  },
+  "confusion_matrix": {
+    "true_negative": 105,
+    "false_positive": 35,
+    "false_negative": 24,
+    "true_positive": 36
+  },
+  "test_partition_used": false,
+  "limitations": [
+    "Historical good/bad classification, not directly observed future default.",
+    "Possible overfitting indicated by training and cross-validation score gap.",
+    "Validation threshold and metrics are exploratory.",
+    "Not approved for real-world lending decisions."
+  ],
+  "evidence_files": [
+    "outputs/day13_tuning/tuning_summary.json",
+    "outputs/day14_validation/validation_summary.json",
+    "outputs/day14_validation/threshold_metrics.csv",
+    "outputs/day14_validation/confusion_matrices.csv",
+    "outputs/day14_validation/validation_predictions.csv",
+    "outputs/day14_validation/validation_errors.csv"
+  ],
+  "artifact_integrity": {
+    "file_size_bytes": 4208203,
+    "sha256": "d240795236c30965a409f0383e29c5c39207c2ab100df99484741adb49fa1709"
+  },
+  "software_versions": {
+    "scikit_learn": "1.9.0",
+    "numpy": "2.5.1",
+    "pandas": "2.3.3",
+    "joblib": "1.5.3"
+  }
+}

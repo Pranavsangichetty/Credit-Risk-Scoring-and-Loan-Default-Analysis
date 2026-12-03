@@ -111,23 +111,49 @@ The Young subgroup has the highest actual and predicted bad-risk rates. The mode
 
 The full-dataset subgroup analysis provides descriptive diagnostics showing differences in prediction rates and performance metrics across Sex and Age groups.
 
-An independent 200-row holdout fairness analysis was also completed to provide a separate validation view. The holdout analysis evaluated Sex and Age subgroups and identified differences in predicted bad-risk rates and performance metrics across groups.
+An independent 200-row holdout fairness analysis was also completed using the canonical final holdout prediction output. The holdout was created using a 20% stratified split and was not used for model selection. The final model was selected using development-set 5-fold cross-validation PR-AUC, and the selected model was Random Forest with a decision threshold of 0.5.
 
-For Sex, the holdout results showed a higher predicted bad-risk rate for the female subgroup than for the male subgroup. For Age, the predicted bad-risk rate was highest for the Young subgroup, followed by the Older and Middle subgroups.
+The holdout fairness analysis used:
 
-These differences are descriptive observations and should not be interpreted as definitive evidence of fairness or unfairness. A complete fairness assessment would require predefined fairness criteria, statistical uncertainty analysis, and additional validation where appropriate.
+- `outputs/final_holdout_predictions.csv`
+- Selected model: `random_forest`
+- Selected threshold: `0.5`
+- Holdout size: 200 rows
+- Required prediction fields: `actual_bad_1` and `predicted_bad_at_selected_threshold`
+
+For Sex, the holdout results showed a higher predicted bad-risk rate for the female subgroup than for the male subgroup. The female subgroup had a predicted bad-risk rate of 54.10%, compared with 35.25% for the male subgroup.
+
+For Age, the predicted bad-risk rate was highest for the Young subgroup at 54.43%, followed by the Older subgroup at 33.33% and the Middle subgroup at 31.51%.
+
+These differences are descriptive observations from the independent holdout and should not be interpreted as definitive evidence of fairness or unfairness. A complete fairness assessment would require predefined fairness criteria, statistical uncertainty analysis, and additional validation where appropriate.
 
 ## 8. Limitations
 
 The full-dataset subgroup analysis was performed on the complete dataset of 1,000 records. Therefore, those results are descriptive and should not be treated as unbiased holdout-set performance estimates.
 
-An independent 200-row holdout fairness analysis was performed separately using the holdout prediction results. Although this provides a separate validation view, the subgroup sample sizes are limited, so the observed differences should be interpreted cautiously.
+The independent holdout fairness analysis used a separate 200-row holdout set. The holdout was not used for model selection. Model selection was performed using development-set 5-fold cross-validation PR-AUC, reducing the risk of evaluation leakage.
+
+The canonical holdout predictions are stored in:
+
+`outputs/final_holdout_predictions.csv`
+
+The file contains the actual bad-risk label, predicted bad-risk probability, selected threshold prediction, selected model, and selected threshold. The fairness script validates the expected 200 holdout rows, missing and duplicate row indices, row-index matching with the original dataset, and consistency between the stored actual labels and the original Risk values.
 
 The SHAP results explain model behavior and feature contributions but do not establish causal relationships between the features and loan default.
 
-The model artifacts were loaded using scikit-learn 1.9.1 while they were originally saved using scikit-learn 1.8.0, which generated an `InconsistentVersionWarning`. The analysis completed successfully despite this warning. For reproducible future runs, the project should use a consistent scikit-learn version.
+For reproducibility, the canonical training route should be run before the SHAP scripts:
 
-The SHAP analysis also used SHAP's background-data sampling for the Logistic Regression explanation. This affects the SHAP computation but does not indicate a failure of the analysis.
+```text
+python src/train_baseline.py --data german_credit_data.csv
+python src/shap_analysis.py
+python src/shap_logistic_regression.py
+```
+
+The training script performs development-set cross-validation model selection and creates the model artifacts required by the SHAP analysis. The SHAP scripts then load the corresponding trained model artifacts.
+
+The project currently allows a range of scikit-learn versions through the dependency specification. Earlier model artifacts generated under a different scikit-learn version produced an `InconsistentVersionWarning` when loaded in a newer environment. The canonical reproducibility route should therefore use the project's declared dependencies and regenerate the model artifacts before running SHAP analysis.
+
+The SHAP analysis also used SHAP background-data sampling for the Logistic Regression explanation. This affects the SHAP computation but does not indicate a failure of the analysis.
 
 The fairness analysis is descriptive and does not establish whether the model satisfies any specific legal, policy, or statistical fairness criterion. A more complete assessment would require predefined fairness metrics, uncertainty analysis, and potentially additional validation data.
 
@@ -154,40 +180,52 @@ The following explainability and fairness output files were generated and submit
 - `outputs/fairness/sex_fairness_results.csv`
 - `outputs/fairness/age_fairness_results.csv`
 
-These results were generated previously using the full dataset and are treated as descriptive subgroup diagnostics.
+These results were generated previously using the full dataset and are retained as descriptive subgroup diagnostics.
 
 #### Independent Holdout Fairness Analysis
 
 - `outputs/fairness_holdout/sex_fairness_holdout_results.csv`
 - `outputs/fairness_holdout/age_fairness_holdout_results.csv`
+- `outputs/fairness_holdout/final_holdout_fairness_input.csv`
 
-The independent holdout fairness analysis evaluated model performance across Sex and Age subgroups using 200 holdout samples.
+The independent holdout fairness analysis used the canonical final holdout prediction file:
+
+`outputs/final_holdout_predictions.csv`
+
+The selected model was Random Forest and the selected decision threshold was 0.5. The holdout contained 200 samples.
 
 For Sex, the holdout set contained 61 female and 139 male samples. The female subgroup had a predicted bad-risk rate of 54.10%, while the male subgroup had a predicted bad-risk rate of 35.25%.
 
 For Age, the holdout set contained 79 Young (<30), 73 Middle (30-44), and 48 Older (45+) samples. The predicted bad-risk rates were 54.43%, 31.51%, and 33.33%, respectively.
 
-These subgroup differences are descriptive observations and should not be interpreted as definitive evidence of fairness or unfairness. Additional fairness criteria and statistical analysis may be required for a complete fairness assessment.
+These subgroup differences are descriptive observations from the independent holdout and should not be interpreted as definitive evidence of fairness or unfairness.
 
 ### Source Scripts
 
+- `src/train_baseline.py`
 - `src/shap_analysis.py`
 - `src/shap_logistic_regression.py`
 - `src/fairness_holdout_analysis.py`
 
-The Random Forest and Logistic Regression SHAP analyses are reproducible using the corresponding source scripts and saved model artifacts.
+The Random Forest and Logistic Regression SHAP analyses are reproducible through the canonical training and SHAP workflow. The training script creates the corresponding model artifacts, while the SHAP scripts load those artifacts for explanation.
 
-The independent holdout fairness analysis is reproducible using `src/fairness_holdout_analysis.py` together with the original dataset and holdout prediction file.
+The independent holdout fairness analysis is reproducible using `src/fairness_holdout_analysis.py` together with:
 
-The older fairness output files under `outputs/fairness/` are retained as full-dataset descriptive subgroup diagnostics.
+- `german_credit_data.csv`
+- `outputs/final_holdout_predictions.csv`
+
+The fairness script validates the holdout size, row-index integrity, actual-label consistency, selected model, and selected threshold before generating subgroup results.
+
+The older fairness output files under `outputs/fairness/` are retained as full-dataset descriptive subgroup diagnostics and are not used as independent holdout fairness evidence.
+
 ## 10. Conclusion
 
 SHAP analysis provided model-level explanations of the most influential features in the Random Forest and Logistic Regression credit-risk models. The results identified checking-account status, loan duration, saving-account categories, credit amount, age, housing, and loan purpose among the important contributors to model predictions.
 
-The Random Forest and Logistic Regression SHAP analyses are reproducible using the documented source scripts and saved model artifacts. The current environment produced an `InconsistentVersionWarning` because the model artifacts were originally saved with scikit-learn 1.8.0 and loaded with scikit-learn 1.9.1. Future reproducible runs should use a consistent scikit-learn version.
+The SHAP workflow is reproducible through the canonical training pipeline. The model-selection process uses development-set 5-fold cross-validation PR-AUC, while the final 20% stratified holdout remains separate from model selection. Running the training script regenerates the Random Forest and Logistic Regression model artifacts required by the SHAP scripts.
 
-Fairness analysis was performed using both full-dataset descriptive subgroup diagnostics and an independent 200-row holdout set. The holdout analysis evaluated Sex and Age subgroups and identified differences in prediction rates and performance metrics across groups.
+Fairness analysis was performed using both full-dataset descriptive subgroup diagnostics and an independent 200-row holdout set. The holdout analysis used the canonical final holdout predictions from `outputs/final_holdout_predictions.csv`, with Random Forest selected through development-set cross-validation and a decision threshold of 0.5.
 
-The holdout subgroup results should be interpreted as descriptive observations rather than definitive evidence of fairness or unfairness. A complete fairness assessment would require predefined fairness criteria, statistical uncertainty analysis, and additional validation where appropriate.
+The holdout subgroup results identified differences in prediction rates and performance metrics across Sex and Age groups. These results should be interpreted as diagnostic observations rather than definitive evidence of fairness or unfairness.
 
-Overall, the completed explainability and fairness review provides documented model explanations, reproducible SHAP analysis, independent-holdout subgroup diagnostics, and clearly stated limitations for further model review.
+Overall, the completed explainability and fairness review provides documented model explanations, a reproducible SHAP workflow, an independently held-out fairness evaluation, validation checks for the canonical holdout data, and clearly stated limitations for further model review.

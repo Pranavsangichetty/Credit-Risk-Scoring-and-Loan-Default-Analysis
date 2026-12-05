@@ -1,0 +1,4 @@
+source_row_index,case,actual_label,predicted_label,bad_probability,threshold,error_type,top_positive_feature,top_negative_feature
+254,correct_good,good,good,0.31916168470788814,0.55,correct,categorical__Checking account_Unknown,numeric__Duration
+557,false_negative,bad,good,0.3123488717500748,0.55,false_negative,categorical__Sex_female,categorical__Checking account_Unknown
+646,false_positive,good,bad,0.821283722466427,0.55,false_positive,categorical__Checking account_little,categorical__Purpose_furniture/equipment

@@ -10,7 +10,7 @@ Explore customer and credit attributes, understand their relationship with the s
 
 ## Dataset
 
-- File: `german_credit_data.csv`
+- File: `data/german_credit_data.csv`
 - Records: 1,000
 - Analytical fields: Age, Sex, Job, Housing, Saving accounts, Checking account, Credit amount, Duration, Purpose and Risk
 - Target: `Risk` (`good` / `bad`)
@@ -75,3 +75,53 @@ Do not publish performance values until the scripts have been executed and the g
 ## Responsible-use note
 
 This repository is for educational analysis. It must not be used as the basis for actual credit approval or denial.
+
+## Environment Setup
+
+Python 3.13.9 was used for the latest reproducibility checks.
+
+Install dependencies:
+
+    python3 -m pip install -r requirements.txt
+
+## Dataset Location
+
+Raw dataset: data/german_credit_data.csv
+
+Do not commit the raw dataset to the repository.
+
+## Reproducing the Pipeline
+
+Run commands from the repository root.
+
+1. Clean the dataset:
+
+    python3 src/clean_data.py
+
+2. Generate EDA outputs:
+
+    python3 src/eda.py
+
+3. Reproduce tuned-model validation:
+
+    python3 src/evaluate_tuned_model.py --data data/german_credit_data.csv --model outputs/day13_tuning/tuned_random_forest.joblib --output outputs/day19_repro_check
+
+The evaluation uses 600 training records, 200 validation records and 200 reserved test records. The reserved test partition is not evaluated.
+
+## Model and Explainability Outputs
+
+- Day 13: outputs/day13_tuning/ — tuned Random Forest model and search results.
+- Day 14: outputs/day14_validation/ — validation predictions and evaluation metrics.
+- Day 15: outputs/day15_model_freeze/ — frozen model configuration.
+- Day 16: outputs/day16_shap/ — global SHAP explanations.
+- Day 17: outputs/day17_shap/ — individual SHAP explanations.
+
+## Dashboard Data Handoff
+
+Day 18 dashboard extracts are available in outputs/dashboard/. See outputs/dashboard/README.md for source mappings, metrics and limitations.
+
+## Day 19 Reproducibility Results
+
+The reproduced validation predictions, threshold metrics and confusion matrices matched the original Day 14 CSV files exactly.
+
+The cleaning and EDA scripts were also rerun successfully. These checks establish reproducibility in the current environment, not independent external validation or production approval.

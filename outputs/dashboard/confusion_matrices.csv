@@ -1,0 +1,11 @@
+threshold,true_negative_good,false_positive_good_predicted_bad,false_negative_bad_predicted_good,true_positive_bad
+0.25,36,104,3,57
+0.3,55,85,6,54
+0.35,66,74,11,49
+0.4,75,65,14,46
+0.45,86,54,16,44
+0.5,92,48,21,39
+0.55,105,35,24,36
+0.6,114,26,33,27
+0.65,121,19,38,22
+0.7,123,17,43,17

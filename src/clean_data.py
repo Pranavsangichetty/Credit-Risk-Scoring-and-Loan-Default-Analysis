@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_PATH = ROOT / "german_credit_data.csv"
+RAW_PATH = ROOT / "data" / "german_credit_data.csv"
 OUT_PATH = ROOT / "data" / "interim" / "german_credit_cleaned.csv"
 LOG_PATH = ROOT / "reports" / "day3_transformation_log.md"
 

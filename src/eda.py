@@ -24,7 +24,7 @@ def save_bar(series, title, filename, xlabel="", ylabel="Count", rotate=0):
     plt.close()
 
 def save_risk_rate(group_col, title, filename, rotate=0):
-    summary = df.groupby(group_col, dropna=False)["high_risk"].agg(["mean", "count"])
+    summary = df.groupby(group_col, dropna=False, observed=False)["high_risk"].agg(["mean", "count"])
     summary["risk_percent"] = summary["mean"] * 100
     ax = summary["risk_percent"].plot(kind="bar", figsize=(9, 5))
     ax.set_title(title)

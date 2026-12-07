@@ -176,3 +176,27 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 | 2026-12-02 | Team-lead Day 17–18 update | Branch synchronization, tracker, README, checklist and worklog updates | Prepared on `Pranavsangichetty` for focused review |
 
 **Release gate:** Do not mark SHAP or fairness complete until clean-checkout execution uses tracked model-building inputs and the canonical final-holdout predictions with verified row alignment and provenance.
+
+## Day 19–20 review — 4–5 December 2026
+
+- [x] Pranav: audit live branch heads and fast-forward `Pranavsangichetty` to current `main` without force.
+- [x] Pranav: verify PR #48, #49 and #51 are merged.
+- [x] Pranav: compare five PR #52 dashboard extracts with their stated source CSVs; all five are exact matches.
+- [x] Pranav: request changes on PR #52 because its cleaning script and README reference a missing `data/german_credit_data.csv` path while the tracked dataset remains at repository root.
+- [x] Pranav: request changes on PR #50 because it is 63 commits behind current main, rewrites the accepted training workflow and proposes a competing final-holdout CSV schema.
+- [ ] Lav: align the raw dataset path and repository policy, rerun documented commands from a clean checkout and provide evidence.
+- [ ] Sirisha: rebase and submit focused independent-holdout SHAP/fairness changes using the current canonical main outputs and schema.
+- [ ] Divya: provide fold-isolated WoE/IV and feature-selection validation.
+- [ ] Nivesh: provide semantic/post-outcome feature review and document the separate 800/200 and 600/200/200 protocols.
+- [ ] Raj: provide dashboard consistency sign-off against approved canonical outputs.
+- [ ] Pranav: review corrected PRs, curate integration and verify final release gates.
+
+### Day 19–20 integration record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-12-04 | PR #52 — Lav | Five dashboard extracts exactly match their source files. Dataset path used by the updated cleaning script and README is absent from the repository tree. | Changes requested; rerun after path correction |
+| 2026-12-05 | PR #50 — Sirisha | PR is substantially divergent and introduces a competing 200-row final-holdout schema plus a large training workflow rewrite. | Changes requested; require rebase and focused schema-compatible PR |
+| 2026-12-05 | Team-lead Day 19–20 update | Branch synchronization, contributor PR review, tracker, README, checklist and worklog updates | Prepared for focused documentation PR |
+
+**Release gate:** Keep the two evaluation protocols separate. Do not replace the canonical 800/200 outputs with the alternative 200-row workflow. Do not mark reproducibility or fairness complete until corrected scripts run against tracked canonical inputs and pass row-alignment/provenance checks.

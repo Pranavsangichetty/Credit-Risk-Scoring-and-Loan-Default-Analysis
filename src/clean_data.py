@@ -13,6 +13,10 @@ raw_missing = df.isna().sum()
 # Validate the expected source structure before transforming.
 if len(df) != 1000:
     raise ValueError(f"Expected 1000 raw rows; found {len(df)}.")
+
+expected_columns = ["Unnamed: 0", "Age", "Sex", "Job", "Housing", "Saving accounts", "Checking account", "Credit amount", "Duration", "Purpose", "Risk"]
+if list(df.columns) != expected_columns:
+    raise ValueError(f"Unexpected source columns or order: {list(df.columns)}")
 if "Risk" not in df.columns:
     raise ValueError("Required target column 'Risk' is missing.")
 

@@ -24,7 +24,7 @@ if "Risk" not in df.columns:
 working = df.drop(columns=["Unnamed: 0"], errors="ignore").copy()
 
 # Keep missing categorical values explicit for EDA.
-categorical_cols = working.select_dtypes(include=["object", "category"]).columns
+categorical_cols = [col for col in working.columns if pd.api.types.is_object_dtype(working[col].dtype) or pd.api.types.is_string_dtype(working[col].dtype) or isinstance(working[col].dtype, pd.CategoricalDtype)]
 for col in categorical_cols:
     working[col] = working[col].fillna("Missing")
 

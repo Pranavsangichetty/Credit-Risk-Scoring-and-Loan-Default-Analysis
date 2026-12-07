@@ -78,11 +78,23 @@ This repository is for educational analysis. It must not be used as the basis fo
 
 ## Environment Setup
 
-Python 3.13.9 was used for the latest reproducibility checks.
+Python 3.13.9 was used for the latest reproducibility checks. The project uses an isolated virtual environment.
 
-Install dependencies:
+Create and activate the environment (macOS/Linux):
 
-    python3 -m pip install -r requirements.txt
+    python3 -m venv .venv
+    source .venv/bin/activate
+
+Upgrade pip and install dependencies:
+
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements.txt
+
+Verify installed dependencies:
+
+    python -m pip check
+
+The requirements file pins scikit-learn to 1.9.0 to match the version used to serialize the tuned Random Forest model. Activate the virtual environment before running project scripts.
 
 ## Dataset Location
 
@@ -96,15 +108,15 @@ Run commands from the repository root.
 
 1. Clean the dataset:
 
-    python3 src/clean_data.py
+    python src/clean_data.py
 
 2. Generate EDA outputs:
 
-    python3 src/eda.py
+    python src/eda.py
 
 3. Reproduce tuned-model validation:
 
-    python3 src/evaluate_tuned_model.py --data data/german_credit_data.csv --model outputs/day13_tuning/tuned_random_forest.joblib --output outputs/day19_repro_check
+    python src/evaluate_tuned_model.py --data data/german_credit_data.csv --model outputs/day13_tuning/tuned_random_forest.joblib --output outputs/day19_repro_check
 
 The evaluation uses 600 training records, 200 validation records and 200 reserved test records. The reserved test partition is not evaluated.
 

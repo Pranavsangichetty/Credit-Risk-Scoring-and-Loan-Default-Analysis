@@ -162,3 +162,13 @@ This repository is for educational analysis. It must not be used as the basis fo
 - Added the Day 17–18 project-lead tracker with the exact findings, owner-wise evidence gates and acceptance checks.
 - Fold-isolated WoE/IV, semantic feature review, protocol reconciliation, reproducible SHAP, corrected holdout fairness, Day 14 validation and dashboard sign-off remain open.
 - See [Day 17–18 Project Lead Review and Integration Tracker](reports/day17_day18_project_lead_tracker.md).
+
+
+## Day 19–20 update — 4–5 December 2026
+
+- Fast-forwarded the team-lead branch to the latest main baseline.
+- Reviewed PR #52: five dashboard extracts match their stated source CSVs exactly, but the PR's cleaning script and README reference `data/german_credit_data.csv`, which is absent from the repository tree; the tracked raw dataset remains at the root. Requested changes and a clean-checkout rerun.
+- Reviewed PR #50: the branch is substantially divergent and proposes a competing 200-row single-model final-holdout file and a large rewrite of the accepted training workflow. Requested a rebase and focused changes using the canonical main outputs.
+- PR #48, #49 and #51 are merged. PR #50 and #52 remain open with requested changes.
+- Dashboard sign-off, fold-isolated WoE/IV, semantic feature review and final reproducibility checks remain pending.
+- See [Day 19–20 Project Lead Review and Integration Tracker](reports/day19_day20_project_lead_tracker.md).

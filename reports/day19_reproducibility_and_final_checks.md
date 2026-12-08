@@ -30,7 +30,7 @@ Results:
 - Bad records: 300
 - Quality checks: passed
 
-The raw dataset path in src/clean_data.py was corrected to data/german_credit_data.csv.
+The raw dataset path in src/clean_data.py was corrected to german_credit_data.csv.
 
 ## 4. EDA Reproduction
 
@@ -52,7 +52,7 @@ The pandas groupby observed parameter was explicitly set to false to preserve ex
 
 Executed the frozen model evaluation using:
 
-    python3 src/evaluate_tuned_model.py --data data/german_credit_data.csv --model outputs/day13_tuning/tuned_random_forest.joblib --output outputs/day19_repro_check
+    python3 src/evaluate_tuned_model.py --data german_credit_data.csv --model outputs/day13_tuning/tuned_random_forest.joblib --output outputs/day19_repro_check
 
 Partition sizes:
 - Training: 600

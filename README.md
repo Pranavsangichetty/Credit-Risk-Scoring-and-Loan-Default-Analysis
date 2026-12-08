@@ -10,7 +10,7 @@ Explore customer and credit attributes, understand their relationship with the s
 
 ## Dataset
 
-- File: `data/german_credit_data.csv`
+- File: `german_credit_data.csv`
 - Records: 1,000
 - Analytical fields: Age, Sex, Job, Housing, Saving accounts, Checking account, Credit amount, Duration, Purpose and Risk
 - Target: `Risk` (`good` / `bad`)
@@ -44,15 +44,30 @@ Read the [Project Integration Checklist](docs/PROJECT_INTEGRATION_CHECKLIST.md) 
 
 - Divya's statistical-analysis and feature-engineering notebooks and PDF summaries are integrated through PR #9.
 - Nivesh's baseline training/validation scripts and supporting ML documentation are integrated through PR #10.
+- Nivesh's leakage-aware Days 6–11 final evaluation, development-only threshold/model selection, holdout metrics and reproducibility evidence are integrated through PR #37.
 - Day 6 project-lead coordination and integration status are recorded through PR #11.
+- Day 8 selected ML execution outputs, metrics, threshold/subgroup summaries and report builder are integrated through PR #22.
+- Lav's data-quality validation report is integrated through PR #25.
+- Day 11 baseline validation and selected feature-engineering/WoE outputs are integrated through PR #39.
+- Day 12 explainability/fairness status is recorded through PR #40.
+- Day 13 Random Forest hyperparameter tuning and its reproducible search artifacts are integrated through PR #41; the validation and reserved test partitions remain separate follow-up steps.
+- Day 9 WoE/IV tables and feature-importance notebook updates are integrated through PR #26.
 - Training and validation code is available under `src/`; dependencies are in `requirements.txt`.
-- The current model run instructions and validation methodology are documented in `reports/day4_baseline_model.md` and `reports/day5_validation_plan.md`.
 
 ## Project progress and team coordination
 
 - [Day 1–Day 4 Project Lead Tracker](reports/day1-day4_project_lead_tracker.md)
 - [Day 5 Project Lead Tracker](reports/day5_project_lead_tracker.md)
 - [Day 6 Project Lead Tracker](reports/day6_project_lead_tracker.md)
+- [Day 8 Project Lead Tracker](reports/day8_project_lead_tracker.md)
+- [Day 9 Project Lead Tracker](reports/day9_project_lead_tracker.md)
+- [Day 10–11 Final Integration Tracker](reports/day10_day11_final_integration_tracker.md)
+- [Day 12–13 Project Lead Tracker](reports/day12_day13_project_lead_tracker.md)
+- [Day 15 Project Lead Review and Integration Tracker](reports/day15_project_lead_tracker.md)
+- [Day 16 Project Lead Review and Integration Tracker](reports/day16_project_lead_tracker.md)
+- [Nivesh's Days 6–11 Final ML Evaluation](reports/nivesh/Nivesh_Days6-11_Final_Model_Evaluation.md)
+- [Nivesh Day 10 Reproducibility Review](reports/nivesh/day10_reproducibility_repeat_validation.md)
+- [Nivesh Day 11 Final Evaluation Sign-off](reports/nivesh/day11_final_model_evaluation.md)
 - [Team Lead Worklog](docs/TEAM_LEAD_WORKLOG.md)
 
 ## Evaluation principles
@@ -76,6 +91,88 @@ Do not publish performance values until the scripts have been executed and the g
 
 This repository is for educational analysis. It must not be used as the basis for actual credit approval or denial.
 
+## Day 8 update — 23 November 2026
+
+- Lav's cleaning pipeline quality checks are integrated through PR #21.
+- Raj's Tableau dashboard and insight summary are integrated through PR #19.
+- Sirisha's curated feature dictionary and SHAP methodology documentation are integrated through PR #18; actual SHAP/fairness outputs remain pending.
+- Nivesh's executed hold-out and stratified 5-fold model results, supporting CSVs and generated report are integrated through PR #22.
+- See [Day 8 Project Lead Tracker](reports/day8_project_lead_tracker.md) and [Nivesh's executed ML results](reports/nivesh/day5_ml_execution_results.md).
+
+## Day 9 update — 24 November 2026
+
+- Fast-forwarded the team-lead branch to the current main baseline before preparing Day 9 documentation.
+- Lav's data-quality validation report is integrated through PR #25.
+- Divya's updated WoE/IV and important-feature notebooks and processed tables are integrated through PR #26.
+- The feature summary notebook reports a 0.774 ROC-AUC for its repeated stratified 5-fold feature analysis; this is separate from the Logistic Regression/Random Forest benchmark outputs and should be treated as exploratory pending leakage review.
+- Actual SHAP plots/fairness analysis, final Day 9 model-validation sign-off and dashboard review remain open pending evidence.
+- See [Day 9 Project Lead Tracker](reports/day9_project_lead_tracker.md).
+
+
+## Day 10–11 update — 25–26 November 2026
+
+- Lav's Day 10 feature-engineering/data-output validation report is integrated through PR #29. It verifies row counts, target consistency and WoE output completeness, while explicitly noting that model metrics and all WoE/IV calculations were not independently recomputed.
+- The reported 0.774 ROC-AUC from the feature-analysis notebook remains preliminary because feature transformations and selection were performed before cross-validation; fold-isolated evaluation is still required.
+- Sirisha's PR #28 contributes SHAP plots/feature-importance outputs and Age/Sex subgroup diagnostics. The subgroup figures use all 1,000 records and are descriptive, not independent holdout fairness evidence. Reproducible analysis scripts are not included because the required saved Random Forest artifact is not present in the shared repository. See the Day 4 explainability report for scope and limitations.
+- Final model-validation/leakage sign-off, reproducible SHAP/fairness evidence and dashboard consistency review remain pending. The project is not marked technically complete until those items are verified.
+- See [Day 10–11 Final Integration Tracker](reports/day10_day11_final_integration_tracker.md).
+
+
+## Day 12–13 update — 27–28 November 2026
+
+- Audited the team-lead branch against `main`; both were synchronized at the start of the review (0 ahead / 0 behind).
+- Added the Day 12–13 project-lead tracker covering owner-wise evidence, review gates and final integration responsibilities.
+- Nivesh's original PR #32 was closed as superseded because its branch had diverged substantially from current main; the reviewed, non-duplicative Day 6–11 deliverables were integrated through curated PR #37.
+- The final evaluation uses a stratified 80/20 split, development-only 5-fold CV, OOF threshold selection and model selection by development CV PR-AUC. Dataset checksum, environment, seed and split counts are recorded.
+- Random Forest was selected by development CV PR-AUC (0.5665 versus 0.5551 for Logistic Regression); its fixed holdout ROC-AUC is 0.7855 and PR-AUC is 0.6475. See the linked final evaluation report and JSON/CSV evidence.
+- The previous canonical outputs/holdout_predictions.csv remains unchanged; final evaluation predictions are stored separately. Semantic/post-outcome feature review, reproducible SHAP, independent fairness review and dashboard sign-off remain pending.
+- See [Day 12–13 Project Lead Tracker](reports/day12_day13_project_lead_tracker.md).
+
+
+## Day 13 update — 29 November 2026
+
+- PR #39 added the Day 11 baseline validation review and selected feature-engineering/WoE outputs.
+- PR #40 added the Day 12 explainability and fairness status record.
+- PR #41 integrated Random Forest hyperparameter tuning using 600 training rows, 200 validation rows and 200 reserved final-test rows. The best 5-fold CV average precision was 0.6140; the 0.2610 training-to-CV gap indicates possible overfitting.
+- The validation partition was reserved for Day 14 and the final-test partition remains untouched. These results use a different split protocol from Nivesh's 800/200 final evaluation and must be reported separately.
+
+## Day 15 update — 30 November 2026
+
+- Fast-forwarded `Pranavsangichetty` to the latest `main` baseline at `2706336ed27733faf31ee184952041dc95d5b7ac`; the branch had no unique commits ahead.
+- Reviewed open PR #42. Changes were requested because the SHAP scripts require model artifacts absent from `main`, while the fairness script uses the legacy holdout file rather than the canonical leakage-aware final holdout predictions.
+- Added the Day 15 tracker with owner-wise pending evidence and release guardrails. The documentation update is being proposed through a focused PR.
+- Remaining sign-offs include fold-isolated WoE/IV and semantic feature review, reproducible SHAP, valid holdout fairness diagnostics, Day 14 validation, dashboard consistency and final test protocol reconciliation.
+- The project remains educational and is not a validated future-default prediction system or a real lending decision tool.
+
+
+## Day 16 update — 1 December 2026
+
+- Fast-forwarded `Pranavsangichetty` to the current `main` baseline after PR #42 was merged.
+- PR #42 is part of main history, but a post-merge audit found that the SHAP scripts still depend on untracked model artifacts and the fairness script still reads the legacy holdout predictions file. The added subgroup tables are not yet verified as outputs from the canonical leakage-aware holdout workflow.
+- The Day 16 tracker records the exact outstanding owner-wise evidence and release guardrails. Merge status is not treated as proof of reproducibility or technical sign-off.
+- Fold-isolated WoE/IV, semantic feature review, protocol reconciliation, reproducible SHAP, corrected holdout fairness diagnostics and dashboard consistency sign-off remain open.
+- See [Day 16 Project Lead Review and Integration Tracker](reports/day16_project_lead_tracker.md).
+
+
+## Day 17–18 update — 2–3 December 2026
+
+- Fast-forwarded the team-lead branch to the latest `main` baseline after PR #47 was merged.
+- Audited PR #47's changed files and the merged SHAP/fairness scripts. The PR updates SHAP images and report wording but does not repair the missing model-artifact dependencies or the fairness script's legacy input schema.
+- The fairness script still reads `outputs/holdout_predictions.csv` and expects column names that do not match `outputs/final_holdout_predictions.csv`. Its outputs are not accepted as verified canonical holdout fairness evidence.
+- Added the Day 17–18 project-lead tracker with the exact findings, owner-wise evidence gates and acceptance checks.
+- Fold-isolated WoE/IV, semantic feature review, protocol reconciliation, reproducible SHAP, corrected holdout fairness, Day 14 validation and dashboard sign-off remain open.
+- See [Day 17–18 Project Lead Review and Integration Tracker](reports/day17_day18_project_lead_tracker.md).
+
+
+## Day 19–20 update — 4–5 December 2026
+
+- Fast-forwarded the team-lead branch to the latest main baseline.
+- Reviewed PR #52: five dashboard extracts match their stated source CSVs exactly, but the PR's cleaning script and README reference `data/german_credit_data.csv`, which is absent from the repository tree; the tracked raw dataset remains at the root. Requested changes and a clean-checkout rerun.
+- Reviewed PR #50: the branch is substantially divergent and proposes a competing 200-row single-model final-holdout file and a large rewrite of the accepted training workflow. Requested a rebase and focused changes using the canonical main outputs.
+- PR #48, #49 and #51 are merged. PR #50 and #52 remain open with requested changes.
+- Dashboard sign-off, fold-isolated WoE/IV, semantic feature review and final reproducibility checks remain pending.
+- See [Day 19–20 Project Lead Review and Integration Tracker](reports/day19_day20_project_lead_tracker.md).
+
 ## Environment Setup
 
 Python 3.13.9 was used for the latest reproducibility checks. The project uses an isolated virtual environment.
@@ -98,7 +195,7 @@ The requirements file pins scikit-learn to 1.9.0 to match the version used to se
 
 ## Dataset Location
 
-Raw dataset: data/german_credit_data.csv
+Raw dataset: german_credit_data.csv
 
 Do not commit the raw dataset to the repository.
 
@@ -116,7 +213,7 @@ Run commands from the repository root.
 
 3. Reproduce tuned-model validation:
 
-    python src/evaluate_tuned_model.py --data data/german_credit_data.csv --model outputs/day13_tuning/tuned_random_forest.joblib --output outputs/day19_repro_check
+    python src/evaluate_tuned_model.py --data german_credit_data.csv --model outputs/day13_tuning/tuned_random_forest.joblib --output outputs/day19_repro_check
 
 The evaluation uses 600 training records, 200 validation records and 200 reserved test records. The reserved test partition is not evaluated.
 

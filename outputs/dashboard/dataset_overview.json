@@ -1,0 +1,24 @@
+{
+    "dataset": "German Credit Risk Dataset",
+    "source": "data/german_credit_data.csv",
+    "rows": 1000,
+    "columns": 11,
+    "predictor_count": 9,
+    "target_column": "Risk",
+    "target_labels": {
+        "good": 0,
+        "bad": 1
+    },
+    "risk_distribution": {
+        "good": 700,
+        "bad": 300
+    },
+    "missing_values": {
+        "Saving accounts": 183,
+        "Checking account": 394
+    },
+    "missing_percentages": {
+        "Saving accounts": 18.3,
+        "Checking account": 39.4
+    }
+}

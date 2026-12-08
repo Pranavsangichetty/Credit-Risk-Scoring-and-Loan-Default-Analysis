@@ -234,3 +234,11 @@ Day 18 dashboard extracts are available in outputs/dashboard/. See outputs/dashb
 The reproduced validation predictions, threshold metrics and confusion matrices matched the original Day 14 CSV files exactly.
 
 The cleaning and EDA scripts were also rerun successfully. These checks establish reproducibility in the current environment, not independent external validation or production approval.
+
+## Day 23 update — 8 December 2026
+
+- Confirmed Lav's PR #55 merged into `main` at `560b0797119a3cba19248f652827d1b00411c2be`; the README/requirements conflicts were reconciled and five dashboard extracts matched their declared source files exactly.
+- Audited the team-lead branch: it had no unique commits ahead and was 11 commits behind `main` before this update.
+- Reviewed open Sirisha PR #54. It remains conflicted and proposes an alternative final-holdout output/schema plus a substantially rewritten training workflow. It is not accepted pending rebase, canonical 800/200 protocol reconciliation, row-level provenance and reproducible SHAP/fairness evidence.
+- Added the [Day 23 Project Lead Review and Integration Tracker](reports/day23_project_lead_review_and_integration_tracker.md) with owner-wise tasks, acceptance evidence and release guardrails.
+- Fold-isolated WoE/IV, semantic feature review, PR #54 corrections, dashboard sign-off and independent clean-checkout evidence remain pending. This coordination update does not claim those technical gates are complete.

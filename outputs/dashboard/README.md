@@ -4,7 +4,7 @@
 This folder contains documented, reproducible data extracts for the Credit Risk Scoring and Loan Default Analysis dashboard. The extracts support dataset overview, historical risk distribution, validation predictions, model performance, confusion matrices and SHAP explanations.
 
 ## 2. Dataset Overview
-- Source: `data/german_credit_data.csv`
+- Source: `german_credit_data.csv`
 - Records: 1,000
 - Original columns: 11
 - Predictors: 9 (excluding target `Risk` and index column `Unnamed: 0`)

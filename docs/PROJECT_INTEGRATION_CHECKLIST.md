@@ -200,3 +200,16 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 | 2026-12-05 | Team-lead Day 19–20 update | Branch synchronization, contributor PR review, tracker, README, checklist and worklog updates | Prepared for focused documentation PR |
 
 **Release gate:** Keep the two evaluation protocols separate. Do not replace the canonical 800/200 outputs with the alternative 200-row workflow. Do not mark reproducibility or fairness complete until corrected scripts run against tracked canonical inputs and pass row-alignment/provenance checks.
+
+## Day 23 review — 8 December 2026
+
+- [x] Confirm PR #55 is merged and record its merge commit.
+- [x] Record that the five dashboard extracts checked for PR #55 match their declared source CSVs.
+- [ ] Obtain independent clean-checkout execution evidence for Lav's merged pipeline; merge status alone is not execution proof.
+- [ ] Keep PR #54 unmerged until it is rebased and reconciled with the canonical 800/200 final-evaluation output and schema.
+- [ ] Require row-index/label/probability/model/threshold provenance and reproducible SHAP/fairness scripts before accepting independent-holdout explanations.
+- [ ] Obtain Divya's fold-isolated WoE/IV and feature-selection evidence.
+- [ ] Obtain Nivesh's semantic/post-outcome feature audit and explicit evaluation-protocol reconciliation.
+- [ ] Obtain Raj's dashboard sign-off against canonical approved outputs.
+
+See [Day 23 Project Lead Review and Integration Tracker](../reports/day23_project_lead_review_and_integration_tracker.md). Do not mark the project complete until all applicable evidence gates are closed.

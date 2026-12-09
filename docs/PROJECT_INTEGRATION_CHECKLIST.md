@@ -213,3 +213,20 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 - [ ] Obtain Raj's dashboard sign-off against canonical approved outputs.
 
 See [Day 23 Project Lead Review and Integration Tracker](../reports/day23_project_lead_review_and_integration_tracker.md). Do not mark the project complete until all applicable evidence gates are closed.
+
+
+## Day 24 review — 9 December 2026
+
+- [x] Confirm `main` and `Pranavsangichetty` are synchronized at the Day 23 baseline before today's changes.
+- [x] Audit contributor branches and verify there are no open pull requests.
+- [x] Record PR #54 as closed unmerged; do not integrate its competing 200-row holdout output or rewritten training workflow.
+- [x] Compare Nivesh's unique prediction-file change with canonical main; preserve main because row indices, labels and binary predictions are unchanged and only floating-point probability values differ.
+- [ ] Divya: rebase the WoE validation work, add the missing `src/woe_encoder.py`, reconcile the dataset path and rerun all checks from a clean checkout.
+- [ ] Nivesh: complete the semantic/post-outcome feature audit and document the separate 800/200 final evaluation and 600/200/200 tuning protocols.
+- [ ] Sirisha: provide a focused canonical-schema update and fresh SHAP reproduction in an approved environment; include subgroup counts and limitations.
+- [ ] Lav: provide clean-checkout pipeline commands, environment details and execution logs.
+- [ ] Raj: provide final dashboard sign-off against approved model evaluation outputs.
+- [x] Add the Day 24 tracker and update README, checklist and worklog.
+- [x] Synchronize `Pranavsangichetty` to the updated `main` baseline without force.
+
+See [Day 24 Project Lead Review and Integration Tracker](../reports/day24_project_lead_review_and_integration_tracker.md). The team-lead review is complete; technical release gates remain open until the listed evidence is supplied and reviewed.

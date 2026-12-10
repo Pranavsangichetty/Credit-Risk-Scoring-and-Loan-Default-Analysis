@@ -230,3 +230,20 @@ See [Day 23 Project Lead Review and Integration Tracker](../reports/day23_projec
 - [x] Synchronize `Pranavsangichetty` to the updated `main` baseline without force.
 
 See [Day 24 Project Lead Review and Integration Tracker](../reports/day24_project_lead_review_and_integration_tracker.md). The team-lead review is complete; technical release gates remain open until the listed evidence is supplied and reviewed.
+
+
+## Day 25 review — 10 December 2026
+
+- [x] Audit live `main` and `Pranavsangichetty` heads; confirm they are synchronized before today's documentation update.
+- [x] Refresh contributor branch comparisons and check open PR state.
+- [x] Record Day 25 owner-wise tasks and acceptance evidence in the Day 25 tracker.
+- [ ] Lav: provide clean-checkout execution logs, environment details and source-to-output validation for the data/dashboard pipeline.
+- [ ] Divya: rebase WoE/IV work, track the required transformer source, reconcile dataset paths and rerun fold-validation checks from a clean checkout.
+- [ ] Nivesh: submit the semantic/post-outcome feature audit and document the separate 800/200 final-evaluation and 600/200/200 tuning protocols.
+- [ ] Sirisha: provide fresh reproducible SHAP outputs and canonical holdout fairness diagnostics with row-index/model/threshold provenance and subgroup limitations.
+- [ ] Raj: provide final dashboard consistency sign-off against approved canonical evaluation outputs.
+- [ ] Pranav: review resulting PRs file by file and integrate only focused, reproducible, non-duplicative deliverables.
+- [x] Update README, integration checklist and team-lead worklog with the Day 25 review.
+- [x] Synchronize `Pranavsangichetty` to the updated `main` head without force and verify both branch heads.
+
+See [Day 25 Project Lead Review and Integration Tracker](../reports/day25_project_lead_review_and_integration_tracker.md). The documentation review is not a technical sign-off; each outstanding gate remains open until its evidence is submitted and verified.

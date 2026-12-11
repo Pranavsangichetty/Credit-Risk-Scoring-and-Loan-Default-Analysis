@@ -1,6 +1,6 @@
 {
     "dataset": "German Credit Risk Dataset",
-    "source": "data/german_credit_data.csv",
+    "source": "german_credit_data.csv",
     "rows": 1000,
     "columns": 11,
     "predictor_count": 9,

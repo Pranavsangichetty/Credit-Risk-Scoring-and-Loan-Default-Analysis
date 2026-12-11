@@ -227,7 +227,7 @@ The evaluation uses 600 training records, 200 validation records and 200 reserve
 
 ## Dashboard Data Handoff
 
-Day 18 dashboard extracts are available in outputs/dashboard/. See outputs/dashboard/README.md for source mappings, metrics and limitations.
+The [canonical workbook](dashboard/credit_risk_dashboard_canonical.twbx) is the current BI deliverable proposed for review. It uses the canonical 800/200 final evaluation, not the Day 14 tuning validation. The original workbook is historical. See [BI insights](reports/raj_bi_dashboard_insights.md), [QA checklist](reports/raj_dashboard_testing_checklist.md), [conditional sign-off](reports/raj_dashboard_final_signoff.md) and [screenshot evidence](dashboard/evidence/Raj_dashboard_screenshot_evidence.zip). The separate Day 18 tuning extracts remain documented in [outputs/dashboard/README.md](outputs/dashboard/README.md).
 
 ## Day 19 Reproducibility Results
 
@@ -270,3 +270,7 @@ The cleaning and EDA scripts were also rerun successfully. These checks establis
 - Preserved canonical main model outputs. No contributor branch was merged wholesale.
 - Added the [Day 26 Project Lead Review and Integration Tracker](reports/day26_project_lead_review_and_integration_tracker.md).
 - Clean-checkout execution, fold-isolated WoE/IV reproduction, semantic feature audit, fresh SHAP/fairness reproduction and dashboard sign-off remain pending. This review did not execute those workflows or generate new model metrics.
+
+## Raj dashboard review update — 11 December 2026
+
+122 numerical checks passed; screenshot-based filter checks passed. Final approval remains pending full Tableau runtime QA (refresh, null handling, layout and standalone filters). No production approval is implied.

@@ -48,8 +48,8 @@ Contributor branches remain useful for attribution and development history. They
 
 - [x] Lav: cleaning workflow, cleaned-data checks and Day 8 data-quality validation report (PR #25); obtain separate Day 9 sign-off if further model-input audit was performed.
 - [x] Divya: updated WoE/IV tables and feature-importance notebook integrated (PR #26); independently review fold isolation and feature-selection timing.
-- [ ] Nivesh: final Day 9 reproducibility, threshold recommendation, preprocessing-leakage review and model-validation sign-off.
-- [ ] Sirisha: actual model-specific SHAP outputs, plots, feature interpretations and completed fairness report.
+- [x] Nivesh: leakage-aware Days 6–11 final evaluation, development-only model/threshold selection and generated holdout evidence integrated through curated PR #37. [ ] Manual semantic/post-outcome feature review remains pending.
+- [x] Sirisha: global SHAP plots/feature-importance outputs and full-dataset Age/Sex subgroup diagnostics plus documentation integrated through curated PR #28. [ ] Reproducible SHAP pipeline and independent-holdout fairness assessment still pending.
 - [ ] Raj: Day 9 dashboard consistency review against current model outputs and updated evidence if changes are required.
 - [x] Pranav: audit main and team-lead branch, fast-forward personal branch and prepare Day 9 tracker/documentation PR.
 
@@ -72,8 +72,8 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 
 - [x] Lav: Day 10 data/feature-output validation report merged through PR #29; report's stated scope and limitations recorded.
 - [ ] Divya: review additional branch notebooks and complete fold-isolated WoE/IV and feature-selection validation.
-- [ ] Nivesh: provide final reproducible LR/RF validation, threshold recommendation and preprocessing-leakage review.
-- [ ] Sirisha: revise PR #28 to make SHAP reproducible from the canonical training pipeline and rerun Age/Sex diagnostics on an independent holdout; current full-dataset subgroup results are descriptive only.
+- [x] Nivesh: corrected final evaluation script, 5-fold development metrics, OOF threshold analysis, separate holdout results and run metadata integrated through PR #37. [ ] Manual semantic feature review remains pending.
+- [x] Sirisha: curated SHAP outputs, feature documentation and full-dataset subgroup diagnostics merged through PR #28. [ ] Reproducible SHAP generation and independent-holdout Age/Sex fairness assessment remain pending.
 - [ ] Raj: provide final dashboard consistency review against the canonical model outputs.
 - [x] Pranav: audit live branches/PRs, fast-forward team-lead branch, prepare Day 10–11 tracker and update README/worklog/checklist.
 
@@ -82,7 +82,168 @@ The dataset contains 1,000 records and a historical `good` / `bad` label. Report
 | Date | Branch / PR | Files accepted | Files left out and reason | Decision |
 |---|---|---|---|---|
 | 2026-11-26 | PR #29 | Lav's Day 10 feature-engineering/data-output validation report | Report does not independently recompute all WoE/IV values or model metrics | Merged; use within its stated scope |
-| 2026-11-26 | PR #28 | None yet | Open PR replaces canonical README, adds duplicate raw data, scripts depend on absent model artifact, and fairness results use full-data predictions | Request focused revision; do not merge wholesale |
+| 2026-11-26 | PR #28 | Explainability documentation, Day 1/2 feature docs, SHAP plots/CSV, Age/Sex descriptive subgroup CSVs and Day 4 report; README conflict resolved using canonical main content | Excluded duplicate raw dataset, scripts requiring absent `outputs/random_forest.joblib`, and duplicate Day 3 feature summary | Merged after curation; fairness figures remain full-dataset descriptive diagnostics |
 | 2026-11-26 | Team-lead Day 10–11 review | Final integration tracker, README progress update, worklog and checklist review | No unverified model metrics or incomplete contributor artifacts added | Prepared for focused PR |
 
 **Release gate:** Do not describe the project as technically complete until the outstanding model validation, explainability/fairness and dashboard checks are supported by reproducible evidence.
+
+
+## Day 12–13 review — 27–28 November 2026
+
+- [x] Pranav: verify `Pranavsangichetty` and `main` are synchronized before starting this review; prepare Day 12–13 tracker and coordination record.
+- [ ] Lav: submit fresh Day 12–13 data/feature handoff verification; prior Day 10 report remains within its stated scope.
+- [ ] Divya: provide fold-isolated WoE/IV and feature-selection validation.
+- [ ] Nivesh: correct and execute the final-evaluation workflow, then submit reproducible CV and separate holdout evidence. PR #32 remains under review; do not treat its existing metrics as a new Day 10/11 run.
+- [ ] Sirisha: provide reproducible SHAP generation and independent-holdout fairness assessment.
+- [ ] Raj: provide final dashboard consistency sign-off against approved canonical outputs.
+
+### Day 12–13 PR review record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-11-28 | PR #32 / PR #37 — Nivesh243 | Original branch was substantially diverged; accepted final script, dependencies, Day 10/11 docs, generated metrics and holdout diagnostics were curated onto a clean main-based branch. Canonical README and original baseline holdout predictions preserved. | PR #37 merged; original PR #32 closed as superseded |
+
+**Release gate:** Nivesh's leakage-aware final evaluation pipeline and generated holdout evidence are integrated. Semantic feature review, reproducible SHAP, comprehensive independent fairness review and dashboard consistency sign-off remain outstanding.
+
+
+## Day 15 review — 30 November 2026
+
+- [x] Pranav: audit live branches and PRs; fast-forward `Pranavsangichetty` to the latest `main` head without force.
+- [x] Pranav: verify PR #39, #40 and #41 are merged and document the Day 13 600/200/200 tuning split and its reserved validation/test partitions.
+- [x] Pranav: review PR #42 and request changes for missing model artifacts, legacy holdout source, holdout-based model-selection provenance and validation gaps.
+- [ ] Lav: provide Day 14 validation-set evaluation while keeping the final test partition untouched; confirm data/feature handoff.
+- [ ] Divya: complete fold-isolated WoE/IV and feature-selection validation; review additional notebooks before integration.
+- [ ] Nivesh: complete semantic/post-outcome feature review and reconcile the separate 800/200 evaluation protocol with Day 13 tuning without mixing metrics.
+- [ ] Sirisha: address PR #42 review; provide reproducible SHAP and corrected holdout subgroup diagnostics based on the canonical final-evaluation predictions.
+- [ ] Raj: provide final dashboard consistency sign-off against approved model outputs.
+- [x] Pranav: prepare Day 15 tracker, README progress update, worklog and integration checklist on the team-lead branch.
+- [ ] Pranav: merge the focused Day 15 documentation PR and verify final branch synchronization.
+
+### Day 15 review record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-11-29 | PR #39 | Day 11 baseline validation review and selected feature-engineering/WoE outputs added | Merged; retain documented scope |
+| 2026-11-29 | PR #40 | Day 12 explainability/fairness status added | Merged; outstanding evidence remains open |
+| 2026-11-29 | PR #41 | Day 13 Random Forest tuning integrated; 600 training / 200 validation / 200 reserved test split | Merged; Day 14 validation and final test remain separate |
+| 2026-11-29 | PR #42 | SHAP scripts require model artifacts absent from main; fairness script uses legacy holdout output with holdout-based model-selection metadata | Changes requested; not merged |
+| 2026-11-30 | Team-lead Day 15 update | Branch audit, PR #42 review, tracker/README/worklog/checklist updates | Prepared for focused documentation PR |
+
+**Release gate:** Do not mark the project complete until Day 14 validation, fold-isolated feature engineering, semantic leakage review, reproducible explainability, independent fairness review, dashboard consistency and final test evaluation are evidenced. The target remains a historical good/bad label and this is an educational project only.
+
+
+## Day 16 review — 1 December 2026
+
+- [x] Pranav: audit the live branch heads and fast-forward `Pranavsangichetty` to the current `main` head without force.
+- [x] Pranav: verify PR #42 is merged and inspect the actual merged SHAP/fairness scripts and outputs.
+- [x] Pranav: record that PR #42's merge does not establish reproducibility: SHAP scripts still require absent `outputs/random_forest.joblib` / `outputs/logistic_regression.joblib`; fairness script still reads legacy `outputs/holdout_predictions.csv`.
+- [ ] Lav: provide reproducible Day 14 validation evidence and final data/feature handoff checks.
+- [ ] Divya: provide fold-isolated WoE/IV and feature-selection validation.
+- [ ] Nivesh: complete source-feature semantic/post-outcome review and document the distinct 800/200 and 600/200/200 evaluation protocols.
+- [ ] Sirisha: provide a reproducible SHAP workflow and corrected subgroup analysis from `outputs/final_holdout_predictions.csv`, with row-index and model/threshold provenance checks.
+- [ ] Raj: provide dashboard consistency sign-off against the approved canonical output files.
+- [ ] Pranav: review and merge the focused Day 16 documentation PR; verify final branch synchronization.
+
+### Day 16 integration record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-12-01 | PR #42 post-merge audit | PR #42 merged on 30 November, but SHAP scripts still require absent model artifacts and fairness script still reads the legacy holdout file. | Retain merge history; corrective reproducibility/provenance work remains required |
+| 2026-12-01 | Team-lead Day 16 update | Branch fast-forward, Day 16 tracker, README status and release gates | Prepared on `Pranavsangichetty` for focused review |
+
+**Release gate:** PR merge status alone is not technical sign-off. Do not mark explainability or fairness complete until the scripts execute from a clean checkout and use the approved canonical evaluation outputs. Keep fold-isolated feature engineering, semantic leakage review, Day 14 validation, final-test protocol and dashboard sign-off open until evidenced.
+
+
+## Day 17–18 review — 2–3 December 2026
+
+- [x] Pranav: audit the live branch heads and fast-forward `Pranavsangichetty` to the current `main` baseline without force.
+- [x] Pranav: inspect PR #47's full changed-file list and verify the merged explainability source files.
+- [x] Pranav: confirm that the SHAP scripts still depend on model artifacts absent from the tracked repository.
+- [x] Pranav: confirm that the fairness script still reads the legacy holdout CSV and expects columns that differ from the canonical final-holdout CSV.
+- [x] Pranav: record the distinction between PR merge status and technical reproducibility.
+- [ ] Lav: provide Day 14 validation and final data/feature handoff evidence.
+- [ ] Divya: provide fold-isolated WoE/IV and feature-selection validation.
+- [ ] Nivesh: complete semantic/post-outcome feature review and document the separate 800/200 and 600/200/200 protocols.
+- [ ] Sirisha: repair and execute reproducible SHAP workflows and canonical final-holdout fairness diagnostics with row-index/provenance checks.
+- [ ] Raj: provide dashboard consistency sign-off against approved canonical outputs.
+- [ ] Pranav: review evidence and PRs before any integration decision.
+
+### Day 17–18 integration record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-12-02 | PR #47 post-merge audit | PR #47 updates two SHAP images and the Day 4 report but does not change the source scripts or add the missing model artifacts. The fairness script remains tied to the legacy holdout schema. | Keep PR #47 in history; technical reproducibility and fairness evidence remain pending |
+| 2026-12-02 | Team-lead Day 17–18 update | Branch synchronization, tracker, README, checklist and worklog updates | Prepared on `Pranavsangichetty` for focused review |
+
+**Release gate:** Do not mark SHAP or fairness complete until clean-checkout execution uses tracked model-building inputs and the canonical final-holdout predictions with verified row alignment and provenance.
+
+## Day 19–20 review — 4–5 December 2026
+
+- [x] Pranav: audit live branch heads and fast-forward `Pranavsangichetty` to current `main` without force.
+- [x] Pranav: verify PR #48, #49 and #51 are merged.
+- [x] Pranav: compare five PR #52 dashboard extracts with their stated source CSVs; all five are exact matches.
+- [x] Pranav: request changes on PR #52 because its cleaning script and README reference a missing `data/german_credit_data.csv` path while the tracked dataset remains at repository root.
+- [x] Pranav: request changes on PR #50 because it is 63 commits behind current main, rewrites the accepted training workflow and proposes a competing final-holdout CSV schema.
+- [ ] Lav: align the raw dataset path and repository policy, rerun documented commands from a clean checkout and provide evidence.
+- [ ] Sirisha: rebase and submit focused independent-holdout SHAP/fairness changes using the current canonical main outputs and schema.
+- [ ] Divya: provide fold-isolated WoE/IV and feature-selection validation.
+- [ ] Nivesh: provide semantic/post-outcome feature review and document the separate 800/200 and 600/200/200 protocols.
+- [ ] Raj: provide dashboard consistency sign-off against approved canonical outputs.
+- [ ] Pranav: review corrected PRs, curate integration and verify final release gates.
+
+### Day 19–20 integration record
+
+| Date | Branch / PR | Review finding | Decision |
+|---|---|---|---|
+| 2026-12-04 | PR #52 — Lav | Five dashboard extracts exactly match their source files. Dataset path used by the updated cleaning script and README is absent from the repository tree. | Changes requested; rerun after path correction |
+| 2026-12-05 | PR #50 — Sirisha | PR is substantially divergent and introduces a competing 200-row final-holdout schema plus a large training workflow rewrite. | Changes requested; require rebase and focused schema-compatible PR |
+| 2026-12-05 | Team-lead Day 19–20 update | Branch synchronization, contributor PR review, tracker, README, checklist and worklog updates | Prepared for focused documentation PR |
+
+**Release gate:** Keep the two evaluation protocols separate. Do not replace the canonical 800/200 outputs with the alternative 200-row workflow. Do not mark reproducibility or fairness complete until corrected scripts run against tracked canonical inputs and pass row-alignment/provenance checks.
+
+## Day 23 review — 8 December 2026
+
+- [x] Confirm PR #55 is merged and record its merge commit.
+- [x] Record that the five dashboard extracts checked for PR #55 match their declared source CSVs.
+- [ ] Obtain independent clean-checkout execution evidence for Lav's merged pipeline; merge status alone is not execution proof.
+- [ ] Keep PR #54 unmerged until it is rebased and reconciled with the canonical 800/200 final-evaluation output and schema.
+- [ ] Require row-index/label/probability/model/threshold provenance and reproducible SHAP/fairness scripts before accepting independent-holdout explanations.
+- [ ] Obtain Divya's fold-isolated WoE/IV and feature-selection evidence.
+- [ ] Obtain Nivesh's semantic/post-outcome feature audit and explicit evaluation-protocol reconciliation.
+- [ ] Obtain Raj's dashboard sign-off against canonical approved outputs.
+
+See [Day 23 Project Lead Review and Integration Tracker](../reports/day23_project_lead_review_and_integration_tracker.md). Do not mark the project complete until all applicable evidence gates are closed.
+
+
+## Day 24 review — 9 December 2026
+
+- [x] Confirm `main` and `Pranavsangichetty` are synchronized at the Day 23 baseline before today's changes.
+- [x] Audit contributor branches and verify there are no open pull requests.
+- [x] Record PR #54 as closed unmerged; do not integrate its competing 200-row holdout output or rewritten training workflow.
+- [x] Compare Nivesh's unique prediction-file change with canonical main; preserve main because row indices, labels and binary predictions are unchanged and only floating-point probability values differ.
+- [ ] Divya: rebase the WoE validation work, add the missing `src/woe_encoder.py`, reconcile the dataset path and rerun all checks from a clean checkout.
+- [ ] Nivesh: complete the semantic/post-outcome feature audit and document the separate 800/200 final evaluation and 600/200/200 tuning protocols.
+- [ ] Sirisha: provide a focused canonical-schema update and fresh SHAP reproduction in an approved environment; include subgroup counts and limitations.
+- [ ] Lav: provide clean-checkout pipeline commands, environment details and execution logs.
+- [ ] Raj: provide final dashboard sign-off against approved model evaluation outputs.
+- [x] Add the Day 24 tracker and update README, checklist and worklog.
+- [x] Synchronize `Pranavsangichetty` to the updated `main` baseline without force.
+
+See [Day 24 Project Lead Review and Integration Tracker](../reports/day24_project_lead_review_and_integration_tracker.md). The team-lead review is complete; technical release gates remain open until the listed evidence is supplied and reviewed.
+
+
+## Day 25 review — 10 December 2026
+
+- [x] Audit live `main` and `Pranavsangichetty` heads; confirm they are synchronized before today's documentation update.
+- [x] Refresh contributor branch comparisons and check open PR state.
+- [x] Record Day 25 owner-wise tasks and acceptance evidence in the Day 25 tracker.
+- [ ] Lav: provide clean-checkout execution logs, environment details and source-to-output validation for the data/dashboard pipeline.
+- [ ] Divya: rebase WoE/IV work, track the required transformer source, reconcile dataset paths and rerun fold-validation checks from a clean checkout.
+- [ ] Nivesh: submit the semantic/post-outcome feature audit and document the separate 800/200 final-evaluation and 600/200/200 tuning protocols.
+- [ ] Sirisha: provide fresh reproducible SHAP outputs and canonical holdout fairness diagnostics with row-index/model/threshold provenance and subgroup limitations.
+- [ ] Raj: provide final dashboard consistency sign-off against approved canonical evaluation outputs.
+- [ ] Pranav: review resulting PRs file by file and integrate only focused, reproducible, non-duplicative deliverables.
+- [x] Update README, integration checklist and team-lead worklog with the Day 25 review.
+- [x] Synchronize `Pranavsangichetty` to the updated `main` head without force and verify both branch heads.
+
+See [Day 25 Project Lead Review and Integration Tracker](../reports/day25_project_lead_review_and_integration_tracker.md). The documentation review is not a technical sign-off; each outstanding gate remains open until its evidence is submitted and verified.

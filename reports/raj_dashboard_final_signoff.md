@@ -2,7 +2,7 @@
 
 Date: 2026-12-11 | Branch: Rishuraj
 
-**Status: numerical QA passed; Tableau runtime acceptance pending.**
+**Status: PASS with documented limitations — screenshot-based runtime acceptance completed for the agreed filter checklist.**
 
 Corrected workbook: dashboard/credit_risk_dashboard_canonical.twbx. Original workbook retained. The corrected package was rebuilt from the repository workbook, not the separately uploaded variant. Three embedded CSVs were replaced using canonical final evaluation JSON, development OOF threshold analysis, and final holdout predictions. All 1,000 portfolio rows were retained; 200 holdout rows have canonical probabilities, 800 development rows have blank probabilities and explicit unscored band. Customer row IDs were checked against raw dataset attributes. Model comparison has 12 rows; threshold chart has 102 rows (34 model/threshold combinations x 3 metrics). CV precision/recall are pooled OOF, other CV metrics are fold means. Portfolio and model comparison captions updated. Existing XML structure and seven action definitions retained. No Day14 tuning data used.
 
@@ -12,8 +12,8 @@ Corrected workbook: dashboard/credit_risk_dashboard_canonical.twbx. Original wor
 - Customer risk bands and predicted flag retain the original descriptive 0.50 cutoff; not the selected operating threshold. Do not interpret unscored rows as low risk.
 - Source protocol: 800 development, 200 holdout; distinct from 600/200/200 tuning.
 
-## Runtime acceptance checklist (not executed)
-Open corrected workbook in Tableau Desktop; confirm all three dashboards load, CSV connections refresh, null scores are excluded from probability plots, and legends/titles correctly distinguish 0.50 descriptive bands from selected threshold 0.45. Verify all seven click actions (purpose, checking, savings, duration, amount, risk band, bad rate by band) and clear/reset. Compare visible model metrics with evidence CSV. Capture three dashboard screenshots and filter before/after screenshots. No Tableau runtime or screenshots available in this environment. Do not mark full sign-off until these tests pass.
-
+## Runtime acceptance — 2026-12-11
+User operated Tableau Desktop and supplied genuine screenshots of the corrected workbook. Reviewer inspected screenshots, not a remote live session. All three dashboards rendered. Visible CV ROC-AUC LR/RF 0.745/0.757 and PR-AUC 0.555/0.566 match canonical rounded values; RF holdout precision at 0.50 is 0.506. Customer bands: low 64 good/5 bad; medium 36/14; high 40/41; development unscored 560/240. Total 1000.
+Seven filter actions and portfolio reset demonstrated; checking and savings tested in combination. See [QA checklist](raj_dashboard_testing_checklist.md) and [evidence register](../dashboard/evidence/raj_runtime_evidence.md).
 ## Sign-off
-Static package generation and numerical evidence complete. Visual acceptance and live filter verification remain blocked; no unconditional sign-off is claimed. Historical Risk is a proxy label, not a validated lending decision.
+PASS with limitations for academic BI dashboard use. Layout wrapping, clipped labels and partial holdout visibility remain. Refresh, null exclusion in every probability plot, exhaustive filter combinations and full legend review were not independently demonstrated. Historical Risk is a proxy, not a validated lending decision. Screenshot files are not embedded in this commit; the evidence register records observations from user-supplied images. No production lending approval is implied.

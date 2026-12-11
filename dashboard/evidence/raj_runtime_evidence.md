@@ -14,4 +14,4 @@ User-supplied screenshots reviewed on 2026-12-11. Workbook title: credit_risk_da
 | 13:54 | Duration 13–24 months: 411 applications |
 | 13:55 | Amount >2000–5000 DM: 380 applications |
 
-This register is a textual record of genuine screenshots reviewed in chat, not a substitute for original image files. Binary screenshot transfer is unavailable through the current interface; images must be uploaded separately. No synthetic screenshots created. See [checklist](../../reports/raj_dashboard_testing_checklist.md).
+The original screenshot evidence is now uploaded as [Raj_dashboard_screenshot_evidence.zip](Raj_dashboard_screenshot_evidence.zip), commit 645a1281d5c072b9a3f26a522b4ca57606f6d974. The archive contains the selected corrected-workbook evidence according to the upload preparation record; GitHub confirms the archive exists, but its internal files have not been independently re-opened from GitHub. The root-level archive inherited from main has the identical Git blob. No synthetic screenshots created. See [checklist](../../reports/raj_dashboard_testing_checklist.md).

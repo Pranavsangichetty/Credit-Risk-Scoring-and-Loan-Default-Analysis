@@ -1,5 +1,9 @@
 # Credit Risk Dashboard Data Package
 
+## Scope — separate tuning handoff
+
+These extracts are for the 600/200/200 tuned Random Forest experiment only. The current [canonical Tableau workbook](../../dashboard/credit_risk_dashboard_canonical.twbx) instead uses the 800/200 final evaluation; see [canonical BI insights](../../reports/raj_bi_dashboard_insights.md). Do not combine their metrics.
+
 ## 1. Purpose
 This folder contains documented, reproducible data extracts for the Credit Risk Scoring and Loan Default Analysis dashboard. The extracts support dataset overview, historical risk distribution, validation predictions, model performance, confusion matrices and SHAP explanations.
 

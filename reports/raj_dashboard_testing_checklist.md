@@ -16,3 +16,15 @@
 | Full layout acceptance | Wrapped titles and clipped labels | Limitation |
 
 Independent source recalculation: duration 411 records, 122 bad, mean amount 2923.7056, mean duration 20.3990; amount 380 records, 101 bad, mean amount 3129.6474, mean duration 22.0658. All eight displayed KPI comparisons match rounding. Source: [raw dataset](../german_credit_data.csv). Canonical numerical evidence: [CSV](../dashboard/evidence/canonical_metric_verification.csv). Combined actions do not establish exhaustive standalone behaviour.
+
+## Outstanding reviewer acceptance tests
+
+| Test | Procedure and expected result | Status |
+|---|---|---|
+| Refresh | Open a copy of canonical workbook, refresh all three data sources, save/reopen; verify 1000 portfolio rows, 200 scored, 800 unscored, 12 comparison rows and 102 threshold rows | Pending Tableau runtime |
+| Probability nulls | Inspect every score plot/list; exclude null scores from probability-specific views without removing unscored portfolio counts; never replace null with zero | Pending Tableau runtime |
+| Layout | Fit dashboards at intended display size; widen metric table, show both holdout columns, remove clipped/wrapped labels and verify legends | Pending Tableau runtime |
+| Standalone filters | Reset before each of five portfolio and two customer actions; verify affected sheets and reset totals; test representative combinations | Pending Tableau runtime |
+| Evidence | Capture after-refresh, full model comparison, null handling and standalone filter screenshots; record workbook version and actual results | Pending Tableau runtime |
+
+Existing [screenshot archive](../dashboard/evidence/Raj_dashboard_screenshot_evidence.zip) supports earlier tests only. Do not mark pending tests passed without new evidence.

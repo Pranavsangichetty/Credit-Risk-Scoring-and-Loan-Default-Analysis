@@ -1,0 +1,101 @@
+# Day 27 Final Project Lead Review and Integration Tracker
+
+**Work day:** 12 December 2026 (Day 27, final day)  
+**Audit completed:** 13 December 2026  
+**Team lead:** Pranav  
+**Repository:** `Pranavsangichetty/Credit-Risk-Scoring-and-Loan-Default-Analysis`
+
+## Day 27 objective
+
+Complete the team-lead's final-day repository audit, reconcile the work delivered by each owner, document unfinished tasks with evidence-based reasons, synchronize the team-lead branch and leave `main` curated. This tracker distinguishes submitted work from work that has passed reproducibility and acceptance review.
+
+## Repository state
+
+- `main` was at `cf4b9862e17160e3e9099c7dcca5e90a93c6e59c` (PR #61 merged).
+- `Pranavsangichetty` was at `6f20b8915968fb025d36424af5a319100f4bccb3`, with 0 unique commits ahead and 18 commits behind `main`. It was fast-forwarded to the current `main` baseline without force before this Day 27 documentation update.
+- `lav-kumar`: 0 ahead / 40 behind.
+- `Divya-Akbari`: 12 ahead / 236 behind; PR #64 open.
+- `Nivesh243`: 1 ahead / 70 behind.
+- `Sirisha`: 12 ahead / 27 behind. A focused branch, `sirisha-shap-fairness-reproduction`, is 1 ahead / 0 behind with PR #63 open.
+- `Rishuraj`: 2 ahead / 1 behind. PR #62 is merged into `Rishuraj`, not into `main`.
+
+Branch ahead/behind counts are relative to the live `main` head at this audit. A branch being behind is not by itself proof that its owner has done no work.
+
+## Pull-request decisions
+
+| PR | Owner / scope | State | Decision |
+|---|---|---|---|
+| #61 | Rishuraj — canonical BI dashboard, evidence and reviewer corrections | Merged into `main` | Merge accepted; Tableau runtime QA still has explicit outstanding tests. |
+| #62 | Rishuraj — canonical dashboard provenance audit | Merged into `Rishuraj` | Preserved on contributor branch; not part of `main`. The report blocks final dashboard approval. |
+| #63 | Sirisha — reproducible holdout SHAP and fairness validation | Open | Keep under review pending exact-dependency clean run and source/artifact verification. |
+| #64 | Divya — WoE/IV, leakage and fold-isolated feature-selection evidence | Open | Keep under review; missing source dependency and dataset-path mismatch prevent clean reproduction. |
+
+## Owner-wise final status
+
+### Lav Kumar — Data Engineering / EDA
+Earlier cleaning, data-quality and dashboard-data contributions remain integrated through prior accepted PRs, including PR #55. The current `lav-kumar` branch has no unique commits ahead of `main`; no final-day contributor commit or clean-checkout execution evidence was found.
+
+**Status: NOT COMPLETE for final handoff.** Still required:
+- Reconcile the branch with current `main`.
+- Run the complete tracked cleaning and dashboard-data workflow from a clean checkout.
+- Submit exact commands, Python/package versions, logs, row counts, schemas and source-to-output validation.
+
+### Divya Akbari — Statistical Analysis / Feature Engineering
+PR #64 adds notebooks 07–12, reports and final feature-list outputs. Notebook 12's saved outputs report 25 folds, 275 audited calls, 100 fit calls, zero test rows seen by fit and repeated-fold ROC-AUC of 0.7669. This is useful submitted evidence, but it is not independently reproducible from the PR as submitted:
+- Notebook 11/12 import `src.woe_encoder`, but `src/woe_encoder.py` is not present in the branch or PR changed-file list.
+- The notebooks read `data/german_credit_data.csv`, which is absent; the canonical tracked dataset is `german_credit_data.csv` at repository root.
+- PR #64 remains open and the branch is 236 commits behind `main`.
+
+**Status: SUBMITTED, NOT ACCEPTED.** Still required: rebase, include the actual transformer source, correct the dataset path and rerun the notebooks/checks from a clean checkout with regenerated outputs.
+
+### Nivesh — Machine Learning
+Earlier baseline training and leakage-aware final evaluation contributions remain integrated through prior accepted PRs. The current `Nivesh243` branch is 1 ahead / 70 behind, but its only unique commit is a GitHub Actions bot commit from 30 November that changes `outputs/final_holdout_predictions.csv`. No new contributor-authored final-day update or PR was found.
+
+**Status: NOT COMPLETE.** Still required:
+- Submit a feature-by-feature semantic and post-outcome leakage audit, explaining whether each feature is available at the intended prediction time.
+- Explicitly reconcile the canonical stratified 800/200 final-evaluation workflow with the separate 600/200/200 tuning workflow.
+- Provide row-index, label, probability, model and threshold provenance for any proposed prediction-file change. Preserve the canonical `main` output unless a change is justified and reviewed.
+
+### Sirisha — Explainability / Fairness
+PR #63 is a focused submission containing selected-holdout preparation, SHAP and fairness scripts, and a reproduction report. The report records a 400-row canonical prediction comparison with no differences on six fields, a selected 200-row holdout, SHAP validation and fairness subgroup totals.
+
+The remaining reproducibility issue is material: the report's local run used scikit-learn 1.9.1, while `requirements.txt` pins scikit-learn 1.9.0. The report explicitly leaves a fresh exact-dependency installation and final source review pending. PR #63 remains open.
+
+**Status: PARTIALLY COMPLETE, NOT ACCEPTED.** Still required: fresh clean-environment install using the exact declared dependencies, rerun all four documented commands, inspect the generated outputs and complete focused PR review. Subgroup metrics remain descriptive diagnostics, not fairness certification.
+
+### Raj / Rishuraj — BI / Dashboard
+PR #61 is merged into `main`. The dashboard branch has additional provenance-audit work, and PR #62 was merged into `Rishuraj`. The audit report explicitly records **BLOCKED** final approval until the following are evidenced:
+- Correct dataset-path metadata and reproducible source-to-extract lineage.
+- Inspection of the actual Tableau workbook data sources, packaged extracts and calculated fields.
+- Full refresh and checks for 1,000 portfolio rows, 200 scored and 800 unscored records, 12 comparison rows and 102 threshold rows.
+- Null-score handling in every probability-specific view without dropping unscored portfolio records or replacing null with zero.
+- Full layout/legend review and standalone testing of all five portfolio and two customer filter actions plus resets.
+- Fresh after-refresh screenshots, corrected packaged workbook, reopen/refresh verification and final owner sign-off.
+
+Earlier screenshot tests support selected KPIs and filters, but do not cover all of these outstanding acceptance tests.
+
+**Status: NOT COMPLETE.** PR #61 merge and PR #62 branch merge do not equal final dashboard sign-off.
+
+### Pranav — Team Lead / Integration
+- [x] Audited live branch heads and PR states.
+- [x] Reviewed the actual Divya and Sirisha submissions and recorded their reproducibility blockers.
+- [x] Reviewed the dashboard audit and remaining Tableau QA gates.
+- [x] Fast-forwarded `Pranavsangichetty` to the current `main` baseline without force.
+- [x] Prepared this Day 27 tracker and updated the README, integration checklist and team-lead worklog.
+- [x] Kept unverified contributor changes out of `main`.
+
+**Status: DAY 27 TEAM-LEAD WORK COMPLETE.**
+
+## Historical day-by-day documentation check
+
+The current `main` tree contains the team-lead trackers for Days 1–20 (with some days grouped), and Days 23–26. Days 21–22 do not have a standalone team-lead tracker file in the current tree; this review does not invent missing daily activity. The README progress index is updated to link all available later trackers and this Day 27 report.
+
+## Final release decision
+
+- Keep PR #63 and PR #64 open until their source/dependency and clean-reproduction requirements are met.
+- Do not merge the whole Divya, Sirisha, Lav, Nivesh or Rishuraj branches wholesale.
+- Keep PR #62's dashboard audit report on `Rishuraj` until a separately reviewed main integration is justified.
+- Preserve the canonical 800/200 final evaluation and its tracked holdout outputs. Keep 600/200/200 tuning results separate.
+- Keep the historical `good` / `bad` target caveat and educational-use limitation in all reporting.
+
+**Conclusion:** The Day 27 team-lead audit and documentation are complete. The overall project is **not technically complete** because Lav, Divya, Nivesh, Sirisha and Raj/Rishuraj still have the acceptance work listed above. No new model metrics, clean-checkout runs, SHAP values, fairness certification or Tableau runtime results were generated by this GitHub-only review.

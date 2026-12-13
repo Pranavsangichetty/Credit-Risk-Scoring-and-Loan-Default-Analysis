@@ -65,6 +65,13 @@ Read the [Project Integration Checklist](docs/PROJECT_INTEGRATION_CHECKLIST.md) 
 - [Day 12–13 Project Lead Tracker](reports/day12_day13_project_lead_tracker.md)
 - [Day 15 Project Lead Review and Integration Tracker](reports/day15_project_lead_tracker.md)
 - [Day 16 Project Lead Review and Integration Tracker](reports/day16_project_lead_tracker.md)
+- [Day 17–18 Project Lead Review and Integration Tracker](reports/day17_day18_project_lead_tracker.md)
+- [Day 19–20 Project Lead Review and Integration Tracker](reports/day19_day20_project_lead_tracker.md)
+- [Day 23 Project Lead Review and Integration Tracker](reports/day23_project_lead_review_and_integration_tracker.md)
+- [Day 24 Project Lead Review and Integration Tracker](reports/day24_project_lead_review_and_integration_tracker.md)
+- [Day 25 Project Lead Review and Integration Tracker](reports/day25_project_lead_review_and_integration_tracker.md)
+- [Day 26 Project Lead Review and Integration Tracker](reports/day26_project_lead_review_and_integration_tracker.md)
+- [Day 27 Final Project Lead Review and Integration Tracker](reports/day27_final_project_lead_review_and_integration_tracker.md)
 - [Nivesh's Days 6–11 Final ML Evaluation](reports/nivesh/Nivesh_Days6-11_Final_Model_Evaluation.md)
 - [Nivesh Day 10 Reproducibility Review](reports/nivesh/day10_reproducibility_repeat_validation.md)
 - [Nivesh Day 11 Final Evaluation Sign-off](reports/nivesh/day11_final_model_evaluation.md)
@@ -274,3 +281,12 @@ The cleaning and EDA scripts were also rerun successfully. These checks establis
 ## Raj dashboard review update — 11 December 2026
 
 122 numerical checks passed; screenshot-based filter checks passed. Final approval remains pending full Tableau runtime QA (refresh, null handling, layout and standalone filters). No production approval is implied.
+
+
+## Day 27 final review — 12 December 2026 (audited 13 December 2026)
+
+- Completed the final team-lead repository audit, owner-wise evidence review and integration decisions. See the [Day 27 Final Project Lead Review and Integration Tracker](reports/day27_final_project_lead_review_and_integration_tracker.md).
+- Fast-forwarded `Pranavsangichetty` to the current `main` baseline before preparing the Day 27 documentation.
+- PR #61 is merged into `main`. PR #62 is merged into `Rishuraj` only; its dashboard audit report is not part of `main`.
+- Divya's PR #64 and Sirisha's PR #63 remain open and unmerged pending reproducibility and review requirements.
+- The project is **not technically complete**: clean-checkout pipeline evidence, fold-isolated WoE/IV reproducibility, semantic feature audit, exact-environment SHAP/fairness verification and final Tableau QA remain open.

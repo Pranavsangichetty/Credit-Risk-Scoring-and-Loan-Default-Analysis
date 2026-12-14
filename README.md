@@ -300,3 +300,10 @@ The cleaning and EDA scripts were also rerun successfully. These checks establis
 - Remaining acceptance work: Lav clean-checkout data pipeline; Divya clean notebook reproduction; Nivesh semantic feature audit and evaluation-protocol reconciliation; Raj/Rishuraj full Tableau runtime QA and sign-off.
 
 See the [Day 27 tracker and 14 December addendum](reports/day27_final_project_lead_review_and_integration_tracker.md) for the evidence-based status update. The project is not yet technically complete.
+
+## 14 December 2026 — Nivesh audit completed by team lead
+
+- Completed the outstanding semantic/post-outcome feature review and evaluation-protocol reconciliation assigned from 27 November onward. The audit is documented in [Nivesh's Day 12–27 Semantic Feature and Evaluation-Protocol Audit](reports/nivesh/day12-27_semantic_feature_and_protocol_audit.md).
+- The review found no explicit post-outcome field in the nine raw predictors, but source timestamps are unavailable, so application-time availability is not certified. It flags the Job encoding inconsistency and ambiguous missing-account semantics.
+- Both evaluation workflows use the same deterministic first-stage 80/20 split (seed 42) on the same dataset and row order. Their 200-row holdout/test set is therefore shared; it is not a second independently untouched test set.
+- No model code, canonical holdout predictions or metrics were changed. This is a repository/source audit, not a model rerun.

@@ -307,3 +307,16 @@ See [Day 26 Project Lead Review and Integration Tracker](../reports/day26_projec
 - [ ] Raj/Rishuraj: complete full Tableau refresh, null handling, layout, standalone filter/reset testing, fresh screenshots, packaged-workbook reopen/refresh and final sign-off.
 
 **Release position:** PR #66 closes the previously recorded exact-dependency SHAP/fairness rerun evidence gap. It does not close Divya's reproducibility, Nivesh's semantic audit, Lav's clean-pipeline or Raj/Rishuraj's Tableau acceptance gates. The project remains not technically complete.
+
+## 14 December 2026 — Nivesh semantic and protocol audit
+
+- [x] Team-lead source review of all nine raw predictors, target and exported row index.
+- [x] Review of derived account, payment, binning, grouping and target-informed WoE/IV features.
+- [x] Identify the Job numeric/categorical inconsistency and missing-account semantic ambiguity.
+- [x] Reconcile 800/200 and 600/200/200 split and threshold procedures.
+- [x] Record that both workflows share the same deterministic 200-row first-stage holdout/test set when dataset version and row order match.
+- [x] Preserve canonical holdout predictions and metrics; no source code or model outputs changed.
+- [ ] Obtain authoritative source documentation for field capture times and the meaning of missing account values.
+- [ ] Complete Divya's clean-checkout WoE/IV reproduction after the missing transformer and dataset-path issues are resolved.
+
+**Nivesh review gate:** completed by the team lead as a repository/source audit on 14 December; not a contributor-authored submission and not a model rerun. Full findings: `reports/nivesh/day12-27_semantic_feature_and_protocol_audit.md`.

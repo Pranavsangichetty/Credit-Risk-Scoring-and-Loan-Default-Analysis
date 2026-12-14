@@ -134,3 +134,18 @@ The latest Nivesh-authored commit in the reviewed PR #32 history is dated **26 N
 - Lav's clean-checkout pipeline evidence and Raj/Rishuraj's full Tableau runtime QA/sign-off remain outstanding.
 
 The overall project is **not technically complete**. PR merge status is recorded separately from each remaining technical acceptance gate.
+
+## Nivesh audit completion — 14 December 2026
+
+The outstanding Nivesh assignment first recorded on 27 November (Day 12–13), and repeated in later project reviews, has now been completed as a team-lead repository/source audit. See [Nivesh Day 12–27 Semantic Feature and Evaluation-Protocol Audit](nivesh/day12-27_semantic_feature_and_protocol_audit.md).
+
+### Findings and disposition
+
+- Reviewed all nine raw predictors, the Risk target and the exported row index. No explicit post-outcome field was identified from the tracked schema/code. Source capture timestamps are absent, so availability at the actual credit-decision time cannot be certified.
+- Flagged two semantic inconsistencies for future model review: Job is documented as categorical but treated as numeric by the canonical pipeline; missing Checking account values are described inconsistently as unknown/missing versus no account.
+- Reviewed derived bins, account-status fields, monthly-payment proxy and target-informed WoE/IV features. WoE, IV and feature selection must remain fitted within training folds; Divya's clean reproduction remains a separate unresolved gate.
+- Reconciled the canonical 800/200 and tuned 600/200/200 workflows. Both use the same deterministic first-stage stratified 80/20 split with random_state=42 on the same root dataset. Assuming unchanged dataset content and row order, the canonical 200-row holdout and the tuned workflow's nominal 200-row test partition are the same records. The canonical workflow has already reported on those records, so they are not a second project-wide blind test set.
+- The 600-row training / 200-row validation / 200-row nominal test workflow tunes only on the 600 training rows; its 200 validation rows are used to select the threshold and report validation metrics, making those metrics exploratory/selection-biased. Its nominal test was not used by that script, but overlaps the already-reported canonical holdout.
+- Re-reviewed the Nivesh branch's prediction-file change: only floating-point probability values changed at approximately 5e-14 maximum absolute difference; row indices, labels and binary predictions remained unchanged. Canonical `main` predictions remain authoritative.
+
+**Status:** Nivesh's assigned semantic/protocol review is complete as a team-lead audit. It is not a contributor-authored submission, does not certify missing source metadata, and does not constitute a model rerun. No source code, metrics or canonical prediction files were modified. Divya's WoE/IV clean reproduction and the other owners' technical acceptance gates remain open.

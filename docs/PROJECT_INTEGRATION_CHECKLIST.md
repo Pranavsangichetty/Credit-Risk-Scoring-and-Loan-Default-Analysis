@@ -291,3 +291,19 @@ See [Day 26 Project Lead Review and Integration Tracker](../reports/day26_projec
 5. Do not claim technical completion, production readiness, lending suitability or fairness certification.
 
 **Day 27 conclusion:** The team-lead audit and documentation are complete. Contributor technical closure is not complete: Lav, Divya, Nivesh, Sirisha and Raj/Rishuraj have outstanding acceptance evidence listed above.
+
+## Post-Day 27 update — 14 December 2026
+
+### New merged evidence
+- [x] PR #63 — Sirisha's canonical holdout SHAP/fairness scripts merged into `main`.
+- [x] PR #64 — Divya's WoE/IV and fold-validation submission merged into `main`; merge does not close its reproducibility blockers.
+- [x] PR #66 — Sirisha's fresh Day 25/26 SHAP/fairness report, regenerated outputs and execution logs merged into `main`.
+
+### Updated owner acceptance
+- [x] Sirisha: exact scikit-learn 1.9.0 environment rerun evidence and logs submitted; 200-row canonical holdout validation recorded as passing. Age/Sex subgroup results remain diagnostic only, not fairness certification.
+- [ ] Divya: add or otherwise resolve the missing `src/woe_encoder.py` dependency, correct the dataset path, then reproduce notebooks 07–12 from a clean checkout.
+- [ ] Nivesh: submit the feature-by-feature semantic/post-outcome leakage audit and explicitly reconcile canonical 800/200 final evaluation with the separate 600/200/200 tuning workflow. Latest recorded Nivesh-authored work is Day 11 / 26 November 2026; no later audit submission was found in the reviewed repository history.
+- [ ] Lav: submit clean-checkout pipeline commands, environment, logs, row counts, schemas and source-to-output validation.
+- [ ] Raj/Rishuraj: complete full Tableau refresh, null handling, layout, standalone filter/reset testing, fresh screenshots, packaged-workbook reopen/refresh and final sign-off.
+
+**Release position:** PR #66 closes the previously recorded exact-dependency SHAP/fairness rerun evidence gap. It does not close Divya's reproducibility, Nivesh's semantic audit, Lav's clean-pipeline or Raj/Rishuraj's Tableau acceptance gates. The project remains not technically complete.

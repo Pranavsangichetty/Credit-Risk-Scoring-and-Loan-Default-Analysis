@@ -245,3 +245,13 @@ The personal branch contains team-lead coordination and review documentation. Ma
 - Reviewed Nivesh's contribution history: his latest Nivesh-authored commit in PR #32 is dated 26 November 2026 and belongs to the Day 6–11 final-evaluation work. The curated final evaluation was integrated through PR #37 on 28 November. The later semantic/post-outcome feature audit assigned during Days 25–27 has no submitted evidence in the reviewed repository history.
 - Remaining technical gates: Lav clean-checkout data pipeline evidence; Divya clean reproduction after dependency/path correction; Nivesh semantic feature audit and 800/200 versus 600/200/200 reconciliation; Raj/Rishuraj full Tableau runtime QA and final sign-off.
 - Fast-forwarded `Pranavsangichetty` to the current `main` head before this update. This update records repository evidence and does not claim that unexecuted workflows or Tableau tests have passed.
+
+## 14 December 2026 — Nivesh assignment completed by team lead
+
+- Completed the outstanding semantic/post-outcome feature review and 800/200 versus 600/200/200 protocol reconciliation assigned from Day 12–13 onward. Full report: `reports/nivesh/day12-27_semantic_feature_and_protocol_audit.md`.
+- Reviewed all raw predictor fields and derived feature families. No explicit post-outcome field was identified from repository schema/code, but source capture timestamps are unavailable; field availability at decision time remains conditional.
+- Flagged the Job categorical/numeric documentation mismatch and inconsistent missing Checking account semantics.
+- Established from the identical deterministic first-stage split calls (stratified 80/20, random_state=42) that both workflows use the same 200 records as holdout/test, assuming unchanged dataset content and row order. Canonical results have already been reported on those records; do not call them a second blind test for the tuned model.
+- Confirmed the tuned workflow uses 600 rows for CV tuning and 200 validation rows for threshold selection; validation metrics are exploratory because threshold selection and reporting use the same validation partition.
+- Reviewed the Nivesh branch prediction-file difference and preserved canonical main output because only negligible floating-point probability representations changed; row indices, labels and binary predictions did not.
+- This was a source/repository audit only. No model rerun, new metrics, source-code changes or canonical output replacements were performed. Nivesh did not author/submit this audit.

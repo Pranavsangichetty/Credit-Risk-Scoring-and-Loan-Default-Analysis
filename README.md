@@ -290,3 +290,20 @@ The cleaning and EDA scripts were also rerun successfully. These checks establis
 - PR #61 is merged into `main`. PR #62 is merged into `Rishuraj` only; its dashboard audit report is not part of `main`.
 - Divya's PR #64 and Sirisha's PR #63 remain open and unmerged pending reproducibility and review requirements.
 - The project is **not technically complete**: clean-checkout pipeline evidence, fold-isolated WoE/IV reproducibility, semantic feature audit, exact-environment SHAP/fairness verification and final Tableau QA remain open.
+
+## 14 December 2026 — SHAP and fairness verification update
+
+- Sirisha's [PR #66](https://github.com/Pranavsangichetty/Credit-Risk-Scoring-and-Loan-Default-Analysis/pull/66) is merged. It adds fresh Day 25/26 SHAP and fairness verification evidence using the exact scikit-learn 1.9.0 project pin, with execution logs and regenerated outputs under `reports/final_verification_2026-12-13/`.
+- The report records successful SHAP execution on 200 canonical holdout rows with 26 transformed features and fairness validation on the same 200-row holdout using Random Forest at threshold 0.45. Subgroup results are descriptive diagnostics only, not fairness certification.
+- PR #63 (Sirisha) and PR #64 (Divya) are also merged. Divya's clean reproduction remains pending because `src/woe_encoder.py` and the corrected dataset path are still required.
+- Nivesh's last recorded contributor-authored work was Day 11 (26 November 2026), covering the final ML evaluation. His later semantic/post-outcome feature audit remains outstanding in the reviewed repository history.
+- Remaining acceptance work: Lav clean-checkout data pipeline; Divya clean notebook reproduction; Nivesh semantic feature audit and evaluation-protocol reconciliation; Raj/Rishuraj full Tableau runtime QA and sign-off.
+
+See the [Day 27 tracker and 14 December addendum](reports/day27_final_project_lead_review_and_integration_tracker.md) for the evidence-based status update. The project is not yet technically complete.
+
+## 14 December 2026 — Nivesh audit completed by team lead
+
+- Completed the outstanding semantic/post-outcome feature review and evaluation-protocol reconciliation assigned from 27 November onward. The audit is documented in [Nivesh's Day 12–27 Semantic Feature and Evaluation-Protocol Audit](reports/nivesh/day12-27_semantic_feature_and_protocol_audit.md).
+- The review found no explicit post-outcome field in the nine raw predictors, but source timestamps are unavailable, so application-time availability is not certified. It flags the Job encoding inconsistency and ambiguous missing-account semantics.
+- Both evaluation workflows use the same deterministic first-stage 80/20 split (seed 42) on the same dataset and row order. Their 200-row holdout/test set is therefore shared; it is not a second independently untouched test set.
+- No model code, canonical holdout predictions or metrics were changed. This is a repository/source audit, not a model rerun.

@@ -291,3 +291,32 @@ See [Day 26 Project Lead Review and Integration Tracker](../reports/day26_projec
 5. Do not claim technical completion, production readiness, lending suitability or fairness certification.
 
 **Day 27 conclusion:** The team-lead audit and documentation are complete. Contributor technical closure is not complete: Lav, Divya, Nivesh, Sirisha and Raj/Rishuraj have outstanding acceptance evidence listed above.
+
+## Post-Day 27 update — 14 December 2026
+
+### New merged evidence
+- [x] PR #63 — Sirisha's canonical holdout SHAP/fairness scripts merged into `main`.
+- [x] PR #64 — Divya's WoE/IV and fold-validation submission merged into `main`; merge does not close its reproducibility blockers.
+- [x] PR #66 — Sirisha's fresh Day 25/26 SHAP/fairness report, regenerated outputs and execution logs merged into `main`.
+
+### Updated owner acceptance
+- [x] Sirisha: exact scikit-learn 1.9.0 environment rerun evidence and logs submitted; 200-row canonical holdout validation recorded as passing. Age/Sex subgroup results remain diagnostic only, not fairness certification.
+- [ ] Divya: add or otherwise resolve the missing `src/woe_encoder.py` dependency, correct the dataset path, then reproduce notebooks 07–12 from a clean checkout.
+- [ ] Nivesh: submit the feature-by-feature semantic/post-outcome leakage audit and explicitly reconcile canonical 800/200 final evaluation with the separate 600/200/200 tuning workflow. Latest recorded Nivesh-authored work is Day 11 / 26 November 2026; no later audit submission was found in the reviewed repository history.
+- [ ] Lav: submit clean-checkout pipeline commands, environment, logs, row counts, schemas and source-to-output validation.
+- [ ] Raj/Rishuraj: complete full Tableau refresh, null handling, layout, standalone filter/reset testing, fresh screenshots, packaged-workbook reopen/refresh and final sign-off.
+
+**Release position:** PR #66 closes the previously recorded exact-dependency SHAP/fairness rerun evidence gap. It does not close Divya's reproducibility, Nivesh's semantic audit, Lav's clean-pipeline or Raj/Rishuraj's Tableau acceptance gates. The project remains not technically complete.
+
+## 14 December 2026 — Nivesh semantic and protocol audit
+
+- [x] Team-lead source review of all nine raw predictors, target and exported row index.
+- [x] Review of derived account, payment, binning, grouping and target-informed WoE/IV features.
+- [x] Identify the Job numeric/categorical inconsistency and missing-account semantic ambiguity.
+- [x] Reconcile 800/200 and 600/200/200 split and threshold procedures.
+- [x] Record that both workflows share the same deterministic 200-row first-stage holdout/test set when dataset version and row order match.
+- [x] Preserve canonical holdout predictions and metrics; no source code or model outputs changed.
+- [ ] Obtain authoritative source documentation for field capture times and the meaning of missing account values.
+- [ ] Complete Divya's clean-checkout WoE/IV reproduction after the missing transformer and dataset-path issues are resolved.
+
+**Nivesh review gate:** completed by the team lead as a repository/source audit on 14 December; not a contributor-authored submission and not a model rerun. Full findings: `reports/nivesh/day12-27_semantic_feature_and_protocol_audit.md`.

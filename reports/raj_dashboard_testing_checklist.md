@@ -28,3 +28,8 @@ Independent source recalculation: duration 411 records, 122 bad, mean amount 292
 | Evidence | Capture after-refresh, full model comparison, null handling and standalone filter screenshots; record workbook version and actual results | Pending Tableau runtime |
 
 Existing [screenshot archive](../dashboard/evidence/Raj_dashboard_screenshot_evidence.zip) supports earlier tests only. Do not mark pending tests passed without new evidence.
+
+
+## 15 December follow-up
+
+See [remaining Tableau QA remediation and evidence](raj_tableau_remaining_qa_2026-12-15.md). Static audit 149/149 passed; 38 filter/reset reference cases computed. Separate QA candidate now excludes unscored rows from the customer list, corrects caption and widens the model table at XML level. Actual Tableau refresh, rendering, independent interactions, new screenshots and final runtime sign-off remain pending. Previous screenshot observations are unchanged.

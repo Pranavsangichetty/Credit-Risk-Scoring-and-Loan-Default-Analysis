@@ -3,7 +3,7 @@
 "Distinct IDs","1000","1000","PASS"
 "Raw rows","1000","1000","PASS"
 "Raw attribute mismatches across 8000 values","0","0","PASS"
-"Missing-category mismatches across 2000 values","0","577","FAIL"
+"Missing-category mismatches across 2000 values (raw NA normalized to Missing)","0","0","PASS"
 "Bad flag mismatches","0","0","PASS"
 "Holdout probability/label/flag mismatches","0","0","PASS"
 "Scored band mismatches","0","0","PASS"

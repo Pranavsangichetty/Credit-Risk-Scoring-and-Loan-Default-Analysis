@@ -263,3 +263,60 @@ See [Day 25 Project Lead Review and Integration Tracker](../reports/day25_projec
 - [x] Merge the focused Day 26 documentation PR #57 and synchronize the team-lead branch to the merged main head.
 
 See [Day 26 Project Lead Review and Integration Tracker](../reports/day26_project_lead_review_and_integration_tracker.md). The repository audit is complete; technical acceptance gates remain open until evidence is independently reproduced.
+
+
+## Day 27 final review — 12 December 2026 (audited 13 December 2026)
+
+### Repository and PR state
+- `main`: `cf4b9862e17160e3e9099c7dcca5e90a93c6e59c`.
+- `Pranavsangichetty`: fast-forwarded from `6f20b8915968fb025d36424af5a319100f4bccb3` (18 behind, 0 ahead) to the live `main` baseline before this documentation update.
+- PR #61 is merged into `main`. PR #62 is merged into `Rishuraj` only. PR #63 (Sirisha) and PR #64 (Divya) remain open and unmerged.
+- This is a GitHub evidence review only; it does not claim local pipeline execution, notebook reruns, clean dependency installation, SHAP computation or Tableau Desktop tests.
+
+### Contributor status at final review
+| Owner | Branch state relative to main | Day 27 evidence | Final status / remaining work |
+|---|---:|---|---|
+| Lav Kumar | `lav-kumar`: 0 ahead / 40 behind | Earlier cleaning and data-quality contributions remain merged; no new unique contributor commit or clean-checkout execution evidence is visible for the final handoff. | **Not complete:** reconcile branch, run the full tracked pipeline from a clean checkout, and submit environment, commands, logs, row counts, schemas and source-to-output checks. |
+| Divya Akbari | `Divya-Akbari`: 12 ahead / 236 behind; PR #64 open | PR #64 adds notebooks 07–12, feature-list/report outputs. Notebook 12 reports 25 folds, 275 audited calls, 100 fit calls, zero test rows seen by fit and repeated-fold ROC-AUC 0.7669. | **Submitted, not accepted:** PR omits imported `src/woe_encoder.py` and references absent `data/german_credit_data.csv`; the tracked raw CSV is at repository root. Rebase, include dependency, correct path and rerun from a clean checkout. |
+| Nivesh | `Nivesh243`: 1 ahead / 70 behind | Earlier baseline and leakage-aware final-evaluation contributions remain integrated. The sole unique branch commit is a GitHub Actions bot commit from 30 November; no new semantic audit or final-day PR is visible. | **Not complete:** submit feature-by-feature semantic/post-outcome leakage audit and document canonical 800/200 separately from 600/200/200 tuning. |
+| Sirisha | `Sirisha`: 12 ahead / 27 behind; focused PR branch: 1 ahead / 0 behind; PR #63 open | PR #63 adds selected-holdout preparation, SHAP/fairness scripts and a report claiming exact match on six prediction fields plus 200-row SHAP/fairness checks. | **Partially complete, not accepted:** local reproduction used scikit-learn 1.9.1 while requirements pin 1.9.0. Verify exact-dependency clean run, inspect outputs and complete PR review. Fairness outputs are diagnostic, not certification. |
+| Raj / Rishuraj | `Rishuraj`: 2 ahead / 1 behind; PR #62 merged into this branch | PR #61 is merged into `main`; PR #62 adds the canonical provenance audit to `Rishuraj`. Existing screenshot evidence supports selected filters and KPI comparisons. | **Not complete:** audit blocks final approval. Correct dataset-path metadata; verify Tableau sources/extracts and full refresh; test null handling, layout, standalone filters and resets; capture fresh screenshots; repackage/reopen workbook and provide final sign-off. |
+| Pranav | `Pranavsangichetty` fast-forwarded to `main` before this update | Completed final branch/PR audit, owner-wise evidence review, Day 27 tracker, README and checklist updates. | **Day 27 team-lead work complete:** keep the shared branch curated and do not merge PR #63 or #64 until blockers are resolved. |
+
+### Integration decisions
+1. Keep PR #63 and PR #64 open for focused review; do not merge on the basis of saved notebook outputs or PR descriptions alone.
+2. PR #62's report remains on `Rishuraj`; it was not merged into `main`.
+3. Preserve the canonical 800/200 final evaluation and tracked holdout outputs. Keep 600/200/200 tuning results separate.
+4. Keep the historical `good` / `bad` target caveat and educational-use limitation in all reporting.
+5. Do not claim technical completion, production readiness, lending suitability or fairness certification.
+
+**Day 27 conclusion:** The team-lead audit and documentation are complete. Contributor technical closure is not complete: Lav, Divya, Nivesh, Sirisha and Raj/Rishuraj have outstanding acceptance evidence listed above.
+
+## Post-Day 27 update — 14 December 2026
+
+### New merged evidence
+- [x] PR #63 — Sirisha's canonical holdout SHAP/fairness scripts merged into `main`.
+- [x] PR #64 — Divya's WoE/IV and fold-validation submission merged into `main`; merge does not close its reproducibility blockers.
+- [x] PR #66 — Sirisha's fresh Day 25/26 SHAP/fairness report, regenerated outputs and execution logs merged into `main`.
+
+### Updated owner acceptance
+- [x] Sirisha: exact scikit-learn 1.9.0 environment rerun evidence and logs submitted; 200-row canonical holdout validation recorded as passing. Age/Sex subgroup results remain diagnostic only, not fairness certification.
+- [ ] Divya: add or otherwise resolve the missing `src/woe_encoder.py` dependency, correct the dataset path, then reproduce notebooks 07–12 from a clean checkout.
+- [ ] Nivesh: submit the feature-by-feature semantic/post-outcome leakage audit and explicitly reconcile canonical 800/200 final evaluation with the separate 600/200/200 tuning workflow. Latest recorded Nivesh-authored work is Day 11 / 26 November 2026; no later audit submission was found in the reviewed repository history.
+- [ ] Lav: submit clean-checkout pipeline commands, environment, logs, row counts, schemas and source-to-output validation.
+- [ ] Raj/Rishuraj: complete full Tableau refresh, null handling, layout, standalone filter/reset testing, fresh screenshots, packaged-workbook reopen/refresh and final sign-off.
+
+**Release position:** PR #66 closes the previously recorded exact-dependency SHAP/fairness rerun evidence gap. It does not close Divya's reproducibility, Nivesh's semantic audit, Lav's clean-pipeline or Raj/Rishuraj's Tableau acceptance gates. The project remains not technically complete.
+
+## 14 December 2026 — Nivesh semantic and protocol audit
+
+- [x] Team-lead source review of all nine raw predictors, target and exported row index.
+- [x] Review of derived account, payment, binning, grouping and target-informed WoE/IV features.
+- [x] Identify the Job numeric/categorical inconsistency and missing-account semantic ambiguity.
+- [x] Reconcile 800/200 and 600/200/200 split and threshold procedures.
+- [x] Record that both workflows share the same deterministic 200-row first-stage holdout/test set when dataset version and row order match.
+- [x] Preserve canonical holdout predictions and metrics; no source code or model outputs changed.
+- [ ] Obtain authoritative source documentation for field capture times and the meaning of missing account values.
+- [ ] Complete Divya's clean-checkout WoE/IV reproduction after the missing transformer and dataset-path issues are resolved.
+
+**Nivesh review gate:** completed by the team lead as a repository/source audit on 14 December; not a contributor-authored submission and not a model rerun. Full findings: `reports/nivesh/day12-27_semantic_feature_and_protocol_audit.md`.

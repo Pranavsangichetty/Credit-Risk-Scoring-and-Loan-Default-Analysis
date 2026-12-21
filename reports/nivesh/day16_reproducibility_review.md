@@ -13,7 +13,7 @@
 ## Reproduction command
 ```bash
 python -m pip install -r requirements.txt
-python src/run_final_evaluation.py --data german_credit_data.csv --output outputs --reports reports/nivesh
+python src/run_final_evaluation.py --data german_credit_data.csv --output outputs/nivesh_reproduction --reports reports/nivesh/reproduction
 ```
 
 ## Acceptance note

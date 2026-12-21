@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "total_records": 1000,
+  "dev_size": 800,
+  "holdout_size": 200,
+  "dev_bad_rate": 0.3,
+  "holdout_bad_rate": 0.3,
+  "id_holdout_overlap": 0,
+  "features_used": [
+    "Age",
+    "Sex",
+    "Job",
+    "Housing",
+    "Saving accounts",
+    "Checking account",
+    "Credit amount",
+    "Duration",
+    "Purpose"
+  ],
+  "dev_oof": {
+    "logistic_regression": {
+      "ROC_AUC": 0.7440550595238095,
+      "PR_AUC": 0.5437608878778459,
+      "threshold": 0.4039789629067063,
+      "precision": 0.43080357142857145,
+      "recall": 0.8041666666666667,
+      "F1": 0.561046511627907
+    },
+    "random_forest": {
+      "ROC_AUC": 0.7616517857142857,
+      "PR_AUC": 0.5477424972488357,
+      "threshold": 0.4270802114927287,
+      "precision": 0.463768115942029,
+      "recall": 0.8,
+      "F1": 0.5871559633027523
+    }
+  },
+  "selected_model": "random_forest",
+  "holdout": {
+    "ROC_AUC": 0.7845238095238095,
+    "PR_AUC": 0.6356867263105308,
+    "threshold": 0.4270802114927287,
+    "precision": 0.4803921568627451,
+    "recall": 0.8166666666666667,
+    "F1": 0.6049382716049383
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "analysis": "Independent holdout SHAP",
+  "rows": 200,
+  "selected_model": "random_forest",
+  "selected_threshold": 0.5,
+  "row_index_validation": "passed",
+  "duplicate_index_validation": "passed",
+  "actual_label_validation": "passed",
+  "prediction_probability_validation": "passed",
+  "shap_shape": [
+    200,
+    26
+  ]
+}

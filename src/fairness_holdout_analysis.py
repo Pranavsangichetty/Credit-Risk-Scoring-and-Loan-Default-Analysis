@@ -1,5 +1,9 @@
+﻿from argparse import ArgumentParser
 from pathlib import Path
+import json
+import sys
 
+import numpy as np
 import pandas as pd
 from sklearn.metrics import (
     accuracy_score,
@@ -7,24 +11,38 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-
+from sklearn.model_selection import train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
-
 DATA_PATH = ROOT / "german_credit_data.csv"
-HOLDOUT_PATH = ROOT / "outputs" / "final_holdout_predictions.csv"
-OUTPUT_DIR = ROOT / "outputs" / "fairness_holdout"
+
+sys.path.insert(0, str(ROOT / "src"))
+from run_final_evaluation import load_dataset, SEED
 
 EXPECTED_HOLDOUT_FRACTION = 0.20
+PROBABILITY_ATOL = 1e-12
+
+
+def require_binary(series, name):
+    values = pd.to_numeric(series, errors="coerce")
+
+    if values.isna().any() or not np.isfinite(values).all():
+        raise ValueError(f"{name} contains missing or non-finite values.")
+
+    if not values.isin([0, 1]).all():
+        raise ValueError(f"{name} must contain only 0 and 1.")
+
+    return values.astype(int)
 
 
 def validate_holdout_predictions(
-    data: pd.DataFrame,
-    holdout: pd.DataFrame,
-) -> None:
-    """Validate the final independent holdout prediction file."""
-
-    required_columns = {
+    holdout,
+    expected_indices,
+    expected_actual,
+    expected_model,
+    expected_threshold,
+):
+    required = {
         "row_index",
         "actual_bad_1",
         "predicted_probability_bad",
@@ -33,488 +51,284 @@ def validate_holdout_predictions(
         "selected_threshold",
     }
 
-    missing_columns = required_columns - set(
-        holdout.columns
+    missing = required - set(holdout.columns)
+    if missing:
+        raise ValueError(f"Missing columns: {sorted(missing)}")
+
+    row_indices = pd.to_numeric(
+        holdout["row_index"], errors="coerce"
     )
 
-    if missing_columns:
+    if row_indices.isna().any() or not np.isfinite(row_indices).all():
+        raise ValueError("Invalid or non-finite row_index values.")
+
+    if not np.equal(row_indices, np.floor(row_indices)).all():
+        raise ValueError("row_index must contain integer values.")
+
+    row_indices = row_indices.astype(int)
+
+    if row_indices.duplicated().any():
+        raise ValueError("Duplicate row_index values.")
+
+    if row_indices.tolist() != list(expected_indices):
         raise ValueError(
-            "Holdout file is missing required columns: "
-            f"{sorted(missing_columns)}"
+            "Holdout row indices do not exactly match the canonical "
+            "200-row holdout in the expected order."
         )
 
-    if holdout["row_index"].isna().any():
-        raise ValueError(
-            "Holdout validation failed: missing row_index values."
-        )
+    if len(holdout) != len(expected_indices):
+        raise ValueError("Unexpected holdout row count.")
 
-    if holdout["row_index"].duplicated().any():
-        raise ValueError(
-            "Holdout validation failed: duplicate row_index values."
-        )
-
-    if not holdout["row_index"].isin(data.index).all():
-        invalid_indices = holdout.loc[
-            ~holdout["row_index"].isin(data.index),
-            "row_index",
-        ].tolist()
-
-        raise ValueError(
-            "Holdout validation failed: row_index values "
-            f"not found in original dataset: {invalid_indices}"
-        )
-
-    expected_rows = int(
-        round(
-            len(data) * EXPECTED_HOLDOUT_FRACTION
-        )
+    actual = require_binary(holdout["actual_bad_1"], "actual_bad_1")
+    predicted = require_binary(
+        holdout["predicted_bad_at_selected_threshold"],
+        "predicted_bad_at_selected_threshold",
     )
 
-    if len(holdout) != expected_rows:
-        raise ValueError(
-            "Holdout validation failed: unexpected row count "
-            f"{len(holdout)}; expected {expected_rows}."
-        )
+    expected_actual = np.asarray(expected_actual, dtype=int)
 
-    if holdout["actual_bad_1"].isna().any():
-        raise ValueError(
-            "Holdout validation failed: missing actual_bad_1 values."
-        )
+    if not np.array_equal(actual.to_numpy(), expected_actual):
+        raise ValueError("Actual labels do not match canonical holdout labels.")
 
-    if holdout[
-        "predicted_bad_at_selected_threshold"
-    ].isna().any():
-        raise ValueError(
-            "Holdout validation failed: missing predictions."
-        )
+    probabilities = pd.to_numeric(
+        holdout["predicted_probability_bad"], errors="coerce"
+    ).to_numpy(dtype=float)
 
-    print("Holdout validation passed.")
-    print(f"Holdout rows: {len(holdout)}")
-    print(f"Expected rows: {expected_rows}")
+    if not np.isfinite(probabilities).all():
+        raise ValueError("Probabilities contain non-finite values.")
 
+    if ((probabilities < 0) | (probabilities > 1)).any():
+        raise ValueError("Probabilities must be between 0 and 1.")
 
-def add_original_attributes(
-    data: pd.DataFrame,
-    holdout: pd.DataFrame,
-) -> pd.DataFrame:
-    """Safely attach Age, Sex and original Risk labels."""
-
-    # Convert the original dataset index into a normal column.
-    original = data[
-        [
-            "Age",
-            "Sex",
-            "Risk",
-        ]
-    ].copy()
-
-    original = original.reset_index(
-        drop=False
-    )
-
-    # The original index becomes row_index.
-    original = original.rename(
-        columns={
-            original.columns[0]: "row_index"
-        }
-    )
-
-    # Make sure row_index exists only as a column.
-    original = original[
-        [
-            "row_index",
-            "Age",
-            "Sex",
-            "Risk",
-        ]
-    ]
-
-    merged = holdout.merge(
-        original,
-        on="row_index",
-        how="left",
-        validate="one_to_one",
-    )
-
-    if merged[
-        [
-            "Age",
-            "Sex",
-            "Risk",
-        ]
-    ].isnull().any().any():
-
-        raise ValueError(
-            "Holdout validation failed: some original "
-            "Age/Sex/Risk values could not be matched."
-        )
-
-    # Convert original Risk labels to the same numeric mapping
-    # used by train_baseline.py:
-    # good = 0, bad = 1.
-    original_risk_numeric = (
-        merged["Risk"]
+    models = (
+        holdout["selected_model"]
         .astype(str)
         .str.strip()
         .str.lower()
-        .map(
-            {
-                "good": 0,
-                "bad": 1,
-            }
-        )
+        .unique()
     )
 
-    if original_risk_numeric.isna().any():
-        raise ValueError(
-            "Original Risk column contains unexpected labels."
-        )
+    expected_model_normalized = (
+        expected_model.strip().lower().replace("_", " ")
+    )
 
-    # Confirm that the actual label in the final holdout file
-    # agrees with the original dataset.
     if (
-        original_risk_numeric.astype(int)
-        != merged["actual_bad_1"].astype(int)
-    ).any():
-
+        len(models) != 1
+        or models[0].replace("_", " ") != expected_model_normalized
+    ):
         raise ValueError(
-            "Holdout validation failed: actual_bad_1 "
-            "does not match the original Risk label."
+            f"Selected model mismatch. Expected {expected_model}; "
+            f"found {models.tolist()}."
         )
 
-    merged = merged.drop(
-        columns=["Risk"]
-    )
+    thresholds = pd.to_numeric(
+        holdout["selected_threshold"], errors="coerce"
+    ).to_numpy(dtype=float)
 
-    return merged
+    if not np.isfinite(thresholds).all():
+        raise ValueError("Threshold contains non-finite values.")
+
+    if ((thresholds < 0) | (thresholds > 1)).any():
+        raise ValueError("Threshold must be between 0 and 1.")
+
+    if not np.allclose(
+        thresholds, expected_threshold, rtol=0, atol=PROBABILITY_ATOL
+    ):
+        raise ValueError("Threshold does not match canonical evaluation.")
+
+    expected_predictions = (
+        probabilities >= expected_threshold
+    ).astype(int)
+
+    if not np.array_equal(predicted.to_numpy(), expected_predictions):
+        raise ValueError(
+            "Predicted labels are inconsistent with probabilities "
+            "and the canonical threshold."
+        )
+
+    print("Canonical holdout validation passed.")
+    print(f"Holdout rows: {len(holdout)}")
+    print("Row-index order: passed")
+    print("Actual-label alignment: passed")
+    print("Probability validation: passed")
+    print("Selected model and threshold: passed")
+    print("Prediction-threshold consistency: passed")
 
 
-def calculate_group_metrics(
-    frame: pd.DataFrame,
-    group_column: str,
-) -> pd.DataFrame:
-    """Calculate fairness diagnostics for each subgroup."""
+def add_original_attributes(frame, holdout):
+    if not {"Age", "Sex"}.issubset(frame.columns):
+        raise ValueError("Dataset must contain Age and Sex columns.")
 
+    attributes = frame.loc[
+        holdout["row_index"].astype(int).tolist(),
+        ["Age", "Sex"],
+    ].copy()
+
+    if attributes[["Age", "Sex"]].isnull().any().any():
+        raise ValueError("Age or Sex is missing for holdout records.")
+
+    result = holdout.copy().reset_index(drop=True)
+    attributes = attributes.reset_index(drop=True)
+
+    result["Age"] = pd.to_numeric(attributes["Age"], errors="coerce")
+    result["Sex"] = attributes["Sex"].astype(str)
+
+    if result["Age"].isna().any() or not np.isfinite(result["Age"]).all():
+        raise ValueError("Age contains invalid values.")
+
+    return result
+
+
+def calculate_group_metrics(frame, group_column):
     rows = []
 
     for group_value, group in frame.groupby(
-        group_column,
-        dropna=False,
+        group_column, dropna=False
     ):
-        y_true = group[
-            "actual_bad_1"
-        ].astype(int)
-
+        y_true = group["actual_bad_1"].astype(int)
         y_pred = group[
             "predicted_bad_at_selected_threshold"
         ].astype(int)
 
-        rows.append(
-            {
-                group_column: group_value,
-                "Samples": int(len(group)),
-                "Actual Bad Rate": float(
-                    y_true.mean()
-                ),
-                "Predicted Bad Rate": float(
-                    y_pred.mean()
-                ),
-                "Mean Predicted Probability": float(
-                    group[
-                        "predicted_probability_bad"
-                    ].mean()
-                ),
-                "Accuracy": float(
-                    accuracy_score(
-                        y_true,
-                        y_pred,
-                    )
-                ),
-                "Precision": float(
-                    precision_score(
-                        y_true,
-                        y_pred,
-                        zero_division=0,
-                    )
-                ),
-                "Recall": float(
-                    recall_score(
-                        y_true,
-                        y_pred,
-                        zero_division=0,
-                    )
-                ),
-                "F1": float(
-                    f1_score(
-                        y_true,
-                        y_pred,
-                        zero_division=0,
-                    )
-                ),
-            }
-        )
+        rows.append({
+            group_column: group_value,
+            "Samples": int(len(group)),
+            "Actual Bad Rate": float(y_true.mean()),
+            "Predicted Bad Rate": float(y_pred.mean()),
+            "Mean Predicted Probability": float(
+                group["predicted_probability_bad"].mean()
+            ),
+            "Accuracy": float(accuracy_score(y_true, y_pred)),
+            "Precision": float(
+                precision_score(y_true, y_pred, zero_division=0)
+            ),
+            "Recall": float(
+                recall_score(y_true, y_pred, zero_division=0)
+            ),
+            "F1": float(f1_score(y_true, y_pred, zero_division=0)),
+        })
 
     return pd.DataFrame(rows)
 
 
 def create_age_band(age):
-    """Create predefined age groups for subgroup diagnostics."""
-
     if age < 30:
         return "Young (<30)"
-
     if age < 45:
         return "Middle (30-44)"
-
     return "Older (45+)"
 
 
-def main() -> None:
+def parse_args():
+    parser = ArgumentParser(
+        description="Canonical independent holdout fairness diagnostics."
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT / "outputs_repro",
+        help="Directory containing selected_holdout_predictions.csv "
+             "and canonical evaluation outputs.",
+    )
+    return parser.parse_args()
 
-    # ---------------------------------------------------------------
-    # 1. Check required files.
-    # ---------------------------------------------------------------
 
-    if not DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"Dataset not found: {DATA_PATH}"
-        )
+def main():
+    args = parse_args()
+    output_root = args.output_dir.resolve()
 
-    if not HOLDOUT_PATH.exists():
-        raise FileNotFoundError(
-            "Final holdout predictions not found: "
-            f"{HOLDOUT_PATH}\n"
-            "Run src/train_baseline.py first."
-        )
+    holdout_path = output_root / "selected_holdout_predictions.csv"
+    metrics_path = output_root / "final_evaluation_metrics.json"
+    output_dir = output_root / "fairness_holdout"
 
-    OUTPUT_DIR.mkdir(
-        parents=True,
-        exist_ok=True,
+    for path in (DATA_PATH, holdout_path, metrics_path):
+        if not path.is_file():
+            raise FileNotFoundError(f"Required file not found: {path}")
+
+    frame, features, target, _ = load_dataset(DATA_PATH)
+
+    _, X_holdout, _, y_holdout = train_test_split(
+        features,
+        target,
+        test_size=EXPECTED_HOLDOUT_FRACTION,
+        random_state=SEED,
+        stratify=target,
     )
 
-    # ---------------------------------------------------------------
-    # 2. Load original dataset.
-    # ---------------------------------------------------------------
+    expected_indices = X_holdout.index.tolist()
 
-    data = pd.read_csv(
-        DATA_PATH
-    )
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
 
-    # Remove exported index columns such as Unnamed: 0.
-    data = data.loc[
-        :,
-        ~data.columns.astype(str).str.match(
-            r"^Unnamed:"
-        ),
-    ]
+    expected_model = metrics.get("selected_model_by_development_cv_pr_auc")
+    if not expected_model:
+        raise ValueError("Canonical selected model is missing from metrics JSON.")
 
-    # Keep the original row positions because train_baseline.py
-    # stores X_test.index as row_index.
-    data = data.reset_index(
-        drop=False
-    )
+    model_metrics = metrics.get("models", {}).get(expected_model)
+    if model_metrics is None:
+        raise ValueError("Selected model details are missing from metrics JSON.")
 
-    data = data.rename(
-        columns={
-            "index": "row_index"
-        }
-    )
+    expected_threshold = model_metrics.get(
+        "threshold_selection", {}
+    ).get("selected_threshold")
 
-    # ---------------------------------------------------------------
-    # 3. Load final holdout predictions.
-    # ---------------------------------------------------------------
+    if expected_threshold is None:
+        raise ValueError("Canonical selected threshold is missing.")
 
-    holdout = pd.read_csv(
-        HOLDOUT_PATH
-    )
+    expected_threshold = float(expected_threshold)
 
-    # ---------------------------------------------------------------
-    # 4. Validate final holdout.
-    # ---------------------------------------------------------------
+    if not np.isfinite(expected_threshold) or not 0 <= expected_threshold <= 1:
+        raise ValueError("Canonical threshold is invalid.")
 
-    indexed_data = data.set_index(
-        "row_index"
-    )
+    holdout = pd.read_csv(holdout_path)
 
     validate_holdout_predictions(
-        indexed_data,
         holdout,
+        expected_indices,
+        y_holdout.to_numpy(),
+        expected_model,
+        expected_threshold,
     )
 
-    # ---------------------------------------------------------------
-    # 5. Safely join Age, Sex and original Risk.
-    # ---------------------------------------------------------------
+    analysis_data = add_original_attributes(frame, holdout)
 
-    analysis_data = add_original_attributes(
-        indexed_data,
-        holdout,
-    )
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    # ---------------------------------------------------------------
-    # 6. Verify selected model and threshold.
-    # ---------------------------------------------------------------
+    sex_results = calculate_group_metrics(analysis_data, "Sex")
+    sex_output = output_dir / "sex_fairness_holdout_results.csv"
+    sex_results.to_csv(sex_output, index=False)
 
-    selected_models = (
-        analysis_data[
-            "selected_model"
-        ]
-        .dropna()
-        .astype(str)
-        .unique()
-    )
+    analysis_data["Age Band"] = analysis_data["Age"].apply(create_age_band)
+    age_results = calculate_group_metrics(analysis_data, "Age Band")
+    age_output = output_dir / "age_fairness_holdout_results.csv"
+    age_results.to_csv(age_output, index=False)
 
-    selected_thresholds = (
-        analysis_data[
-            "selected_threshold"
-        ]
-        .dropna()
-        .astype(float)
-        .unique()
-    )
-
-    if len(selected_models) != 1:
-        raise ValueError(
-            "Expected exactly one selected model "
-            "in final holdout predictions."
-        )
-
-    if len(selected_thresholds) != 1:
-        raise ValueError(
-            "Expected exactly one selected threshold "
-            "in final holdout predictions."
-        )
-
-    selected_model = selected_models[0]
-    selected_threshold = selected_thresholds[0]
-
-    # ---------------------------------------------------------------
-    # 7. Sex fairness diagnostics.
-    # ---------------------------------------------------------------
-
-    sex_results = calculate_group_metrics(
-        analysis_data,
-        "Sex",
-    )
-
-    sex_output = (
-        OUTPUT_DIR
-        / "sex_fairness_holdout_results.csv"
-    )
-
-    sex_results.to_csv(
-        sex_output,
-        index=False,
-    )
-
-    # ---------------------------------------------------------------
-    # 8. Age-band fairness diagnostics.
-    # ---------------------------------------------------------------
-
-    analysis_data["Age Band"] = (
-        analysis_data["Age"]
-        .apply(create_age_band)
-    )
-
-    age_results = calculate_group_metrics(
-        analysis_data,
-        "Age Band",
-    )
-
-    age_output = (
-        OUTPUT_DIR
-        / "age_fairness_holdout_results.csv"
-    )
-
-    age_results.to_csv(
-        age_output,
-        index=False,
-    )
-
-    # ---------------------------------------------------------------
-    # 9. Save the exact fairness-analysis input.
-    # ---------------------------------------------------------------
-
-    analysis_output = (
-        OUTPUT_DIR
-        / "final_holdout_fairness_input.csv"
-    )
-
-    analysis_data.to_csv(
-        analysis_output,
-        index=False,
-    )
-
-    # ---------------------------------------------------------------
-    # 10. Console summary.
-    # ---------------------------------------------------------------
+    analysis_output = output_dir / "final_holdout_fairness_input.csv"
+    analysis_data.to_csv(analysis_output, index=False)
 
     print()
-    print(
-        "Independent Holdout Fairness Analysis"
-    )
+    print("Independent Holdout Fairness Analysis")
+    print()
+    print(f"Selected model: {expected_model}")
+    print(f"Selected threshold: {expected_threshold}")
+    print(f"Holdout rows: {len(analysis_data)}")
     print()
 
-    print(
-        f"Selected model: {selected_model}"
-    )
-
-    print(
-        f"Selected threshold: {selected_threshold}"
-    )
-
-    print(
-        f"Holdout rows: {len(analysis_data)}"
-    )
-
+    print("Sex subgroup results:")
+    print(sex_results.to_string(index=False))
     print()
 
-    print(
-        "Sex subgroup results:"
-    )
-
-    print(
-        sex_results.to_string(
-            index=False
-        )
-    )
-
+    print("Age subgroup results:")
+    print(age_results.to_string(index=False))
     print()
 
-    print(
-        "Age subgroup results:"
-    )
-
-    print(
-        age_results.to_string(
-            index=False
-        )
-    )
-
+    print("Outputs written:")
+    print(f"- {sex_output}")
+    print(f"- {age_output}")
+    print(f"- {analysis_output}")
     print()
-
     print(
-        "Outputs written:"
-    )
-
-    print(
-        f"- {sex_output}"
-    )
-
-    print(
-        f"- {age_output}"
-    )
-
-    print(
-        f"- {analysis_output}"
-    )
-
-    print()
-
-    print(
-        "Important: subgroup results are diagnostic "
-        "fairness evidence on the independent holdout. "
-        "They do not establish legal fairness or "
-        "absence of bias."
+        "Important: subgroup results are diagnostic evidence only. "
+        "They do not establish legal fairness or absence of bias."
     )
 
 

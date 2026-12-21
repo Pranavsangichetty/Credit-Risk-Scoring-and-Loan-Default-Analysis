@@ -1,37 +1,69 @@
-
-from pathlib import Path
+﻿from pathlib import Path
+import argparse
+import json
+import sys
 
 import joblib
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import shap
-
+from sklearn.model_selection import train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from run_final_evaluation import load_dataset, SEED
 
 DATA_PATH = ROOT / "german_credit_data.csv"
-MODEL_PATH = ROOT / "outputs" / "random_forest.joblib"
-PREDICTIONS_PATH = ROOT / "outputs" / "final_holdout_predictions.csv"
-OUTPUT_DIR = ROOT / "outputs" / "shap_holdout"
-
+DEFAULT_OUTPUT_DIR = "outputs_repro"
 EXPECTED_HOLDOUT_ROWS = 200
 
 
+def require_binary(values, name):
+    numeric = pd.to_numeric(pd.Series(values), errors="coerce")
+    if numeric.isna().any() or not numeric.isin([0, 1]).all():
+        raise ValueError(f"{name} must contain only binary 0/1 values.")
+    return numeric.to_numpy(dtype=int)
+
+
 def main():
-    # Load original dataset
-    data = pd.read_csv(DATA_PATH)
-    data = data.loc[
-        :, ~data.columns.astype(str).str.match(r"^Unnamed:")
-    ].reset_index(drop=True)
+    parser = argparse.ArgumentParser(
+        description="Run canonical independent holdout SHAP analysis."
+    )
+    parser.add_argument("--output-dir", default=DEFAULT_OUTPUT_DIR)
+    args = parser.parse_args()
 
-    if "Risk" not in data.columns:
-        raise ValueError("Risk target column is missing.")
+    output_dir = (ROOT / args.output_dir).resolve()
+    model_path = output_dir / "random_forest.joblib"
+    predictions_path = output_dir / "selected_holdout_predictions.csv"
+    shap_output_dir = output_dir / "shap_holdout"
 
-    # Load canonical holdout predictions
-    predictions = pd.read_csv(PREDICTIONS_PATH)
+    if not model_path.is_file():
+        raise FileNotFoundError(f"Model not found: {model_path}")
+    if not predictions_path.is_file():
+        raise FileNotFoundError(f"Predictions not found: {predictions_path}")
 
-    required_columns = {
+    # Reconstruct the canonical dataset and holdout.
+    frame, features, target, _ = load_dataset(DATA_PATH)
+    _, X_holdout, _, y_holdout = train_test_split(
+        features,
+        target,
+        test_size=0.20,
+        random_state=SEED,
+        stratify=target,
+    )
+
+    if len(X_holdout) != EXPECTED_HOLDOUT_ROWS:
+        raise ValueError(
+            f"Expected {EXPECTED_HOLDOUT_ROWS} canonical holdout rows; "
+            f"found {len(X_holdout)}."
+        )
+
+    predictions = pd.read_csv(predictions_path)
+    required = {
         "row_index",
         "actual_bad_1",
         "predicted_probability_bad",
@@ -39,83 +71,106 @@ def main():
         "selected_model",
         "selected_threshold",
     }
-
-    missing = required_columns - set(predictions.columns)
+    missing = required - set(predictions.columns)
     if missing:
         raise ValueError(f"Missing prediction columns: {sorted(missing)}")
 
     if len(predictions) != EXPECTED_HOLDOUT_ROWS:
         raise ValueError(
-            f"Expected {EXPECTED_HOLDOUT_ROWS} holdout rows, "
+            f"Expected {EXPECTED_HOLDOUT_ROWS} prediction rows; "
             f"found {len(predictions)}."
         )
 
-    if predictions["row_index"].isna().any():
-        raise ValueError("Missing holdout row indices.")
+    # Validate row indices before converting to integers.
+    raw_indices = pd.to_numeric(predictions["row_index"], errors="coerce")
+    if raw_indices.isna().any() or not np.isfinite(raw_indices).all():
+        raise ValueError("Row indices must be finite numeric values.")
+    if not np.equal(raw_indices, np.floor(raw_indices)).all():
+        raise ValueError("Row indices must be integers.")
 
-    if predictions["row_index"].duplicated().any():
+    row_indices = raw_indices.to_numpy(dtype=int)
+    if len(np.unique(row_indices)) != EXPECTED_HOLDOUT_ROWS:
         raise ValueError("Duplicate holdout row indices.")
 
-    row_indices = predictions["row_index"].astype(int)
+    canonical_indices = X_holdout.index.to_numpy(dtype=int)
+    if not np.array_equal(row_indices, canonical_indices):
+        raise ValueError("Prediction indices do not match canonical holdout order.")
 
-    if not row_indices.between(0, len(data) - 1).all():
-        raise ValueError("Holdout row index outside dataset range.")
+    if not predictions["selected_model"].astype(str).str.lower().eq(
+        "random_forest"
+    ).all():
+        raise ValueError("Predictions must all use random_forest.")
 
-    if not predictions["selected_model"].eq("random_forest").all():
-        raise ValueError("Holdout predictions do not use Random Forest.")
+    thresholds = pd.to_numeric(
+        predictions["selected_threshold"], errors="coerce"
+    ).to_numpy(dtype=float)
 
-    if not predictions["selected_threshold"].nunique() == 1:
+    if not np.isfinite(thresholds).all():
+        raise ValueError("Selected thresholds must be finite.")
+    if not np.all((thresholds >= 0) & (thresholds <= 1)):
+        raise ValueError("Selected thresholds must be between 0 and 1.")
+    if not np.allclose(thresholds, thresholds[0], rtol=0, atol=0):
         raise ValueError("Inconsistent selected thresholds.")
 
-    # Recover exactly the original holdout feature rows
-    X = data.drop(columns=["Risk"]).iloc[row_indices].copy()
-    X.index = row_indices
+    threshold = float(thresholds[0])
 
-    actual = (
-        data["Risk"]
-        .map({"good": 0, "bad": 1})
-        .iloc[row_indices]
-        .to_numpy()
+    actual = require_binary(
+        predictions["actual_bad_1"], "Actual labels"
     )
+    canonical_actual = y_holdout.to_numpy(dtype=int)
+    if not np.array_equal(actual, canonical_actual):
+        raise ValueError("Actual labels do not match canonical holdout labels.")
 
-    if pd.isna(actual).any():
-        raise ValueError("Unexpected Risk target values.")
+    probabilities = pd.to_numeric(
+        predictions["predicted_probability_bad"], errors="coerce"
+    ).to_numpy(dtype=float)
+    if not np.isfinite(probabilities).all():
+        raise ValueError("Prediction probabilities must be finite.")
+    if not np.all((probabilities >= 0) & (probabilities <= 1)):
+        raise ValueError("Prediction probabilities must be between 0 and 1.")
 
-    if not np.array_equal(
-        actual,
-        predictions["actual_bad_1"].to_numpy()
-    ):
-        raise ValueError("Actual labels do not match holdout predictions.")
+    predicted = require_binary(
+        predictions["predicted_bad_at_selected_threshold"],
+        "Predicted labels",
+    )
+    expected_predicted = (probabilities >= threshold).astype(int)
+    if not np.array_equal(predicted, expected_predicted):
+        raise ValueError("Predicted labels do not match the selected threshold.")
 
-    # Load trained Random Forest pipeline
-    model = joblib.load(MODEL_PATH)
+    # Recover original holdout feature rows using canonical indices.
+    X = features.loc[canonical_indices].copy()
+    model = joblib.load(model_path)
+
+    if not hasattr(model, "named_steps"):
+        raise ValueError("Saved model is not the expected sklearn pipeline.")
+    if not {"preprocess", "model"}.issubset(model.named_steps):
+        raise ValueError("Pipeline must contain preprocess and model steps.")
 
     preprocessor = model.named_steps["preprocess"]
     classifier = model.named_steps["model"]
 
-    # Transform only holdout feature rows
     X_transformed = preprocessor.transform(X)
     feature_names = preprocessor.get_feature_names_out()
-
     X_transformed = pd.DataFrame(
         X_transformed,
         columns=feature_names,
-        index=X.index,
+        index=canonical_indices,
     )
 
-    # Verify probabilities against canonical holdout predictions
-    probabilities = model.predict_proba(X)[:, 1]
-
+    recomputed_probabilities = model.predict_proba(X)[:, 1]
+    if not np.isfinite(recomputed_probabilities).all():
+        raise ValueError("Recomputed model probabilities are not finite.")
     if not np.allclose(
+        recomputed_probabilities,
         probabilities,
-        predictions["predicted_probability_bad"].to_numpy(),
-        atol=1e-8,
+        rtol=1e-10,
+        atol=1e-12,
     ):
         raise ValueError(
             "Recomputed probabilities do not match canonical predictions."
         )
 
-    # Calculate SHAP values for holdout rows only
+    # Calculate SHAP values for the independent holdout only.
     explainer = shap.TreeExplainer(classifier)
     shap_values = explainer.shap_values(X_transformed)
 
@@ -124,32 +179,32 @@ def main():
     elif getattr(shap_values, "ndim", None) == 3:
         shap_values = shap_values[:, :, 1]
 
+    shap_values = np.asarray(shap_values)
     if shap_values.shape != X_transformed.shape:
         raise ValueError("Unexpected SHAP value dimensions.")
+    if not np.isfinite(shap_values).all():
+        raise ValueError("SHAP values contain NaN or infinite values.")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    shap_output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Save holdout SHAP values
     shap_frame = pd.DataFrame(
         shap_values,
         columns=feature_names,
-        index=X.index,
+        index=canonical_indices,
     )
     shap_frame.index.name = "row_index"
-    shap_frame.to_csv(OUTPUT_DIR / "holdout_shap_values.csv")
+    shap_frame.to_csv(shap_output_dir / "holdout_shap_values.csv")
 
-    # Save mean absolute SHAP feature importance
     importance = pd.DataFrame({
         "feature": feature_names,
         "mean_abs_shap": np.abs(shap_values).mean(axis=0),
     }).sort_values("mean_abs_shap", ascending=False)
 
     importance.to_csv(
-        OUTPUT_DIR / "holdout_shap_feature_importance.csv",
+        shap_output_dir / "holdout_shap_feature_importance.csv",
         index=False,
     )
 
-    # SHAP summary plot
     plt.figure()
     shap.summary_plot(
         shap_values,
@@ -160,31 +215,30 @@ def main():
     plt.title("Random Forest SHAP Summary - Independent Holdout")
     plt.tight_layout()
     plt.savefig(
-        OUTPUT_DIR / "holdout_shap_summary.png",
+        shap_output_dir / "holdout_shap_summary.png",
         dpi=300,
         bbox_inches="tight",
     )
     plt.close()
 
-    # Record validation evidence
     validation = {
-        "analysis": "Independent holdout SHAP",
+        "analysis": "Canonical independent holdout SHAP",
         "rows": len(X),
+        "transformed_features": len(feature_names),
         "selected_model": "random_forest",
-        "selected_threshold": float(
-            predictions["selected_threshold"].iloc[0]
-        ),
-        "row_index_validation": "passed",
+        "selected_threshold": threshold,
+        "canonical_holdout_index_validation": "passed",
         "duplicate_index_validation": "passed",
         "actual_label_validation": "passed",
-        "prediction_probability_validation": "passed",
+        "predicted_label_threshold_validation": "passed",
+        "probability_validation": "passed",
+        "shap_shape_validation": "passed",
+        "shap_finite_value_validation": "passed",
         "shap_shape": list(shap_values.shape),
     }
 
-    import json
-
     with open(
-        OUTPUT_DIR / "holdout_shap_validation.json",
+        shap_output_dir / "holdout_shap_validation.json",
         "w",
         encoding="utf-8",
     ) as file:
@@ -192,9 +246,10 @@ def main():
 
     print("Independent holdout SHAP analysis completed.")
     print(f"Validated holdout rows: {len(X)}")
+    print(f"Transformed features: {len(feature_names)}")
     print("\nTop 10 SHAP features:")
     print(importance.head(10).to_string(index=False))
-    print(f"\nResults saved to: {OUTPUT_DIR}")
+    print(f"\nResults saved to: {shap_output_dir}")
 
 
 if __name__ == "__main__":
